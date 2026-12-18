@@ -6,7 +6,7 @@
       "en": "Boats"
     },
     "description": {
-      "zh": "摩托艇、游艇、钓鱼艇与游钓艇",
+      "zh": "摩托艇、游艇、渔船、钓鱼艇与游钓艇",
       "en": "Motorboats, yachts, fishing and sportfishing boats"
     },
     "subcategories": [
@@ -27,8 +27,8 @@
       {
         "id": "fishing",
         "name": {
-          "zh": "钓鱼艇",
-          "en": "Center console & fishing boats"
+          "zh": "渔船与钓鱼艇",
+          "en": "Fishing & angling boats"
         }
       },
       {
@@ -65,8 +65,8 @@
           {
             "value": "fishing",
             "label": {
-              "zh": "钓鱼艇",
-              "en": "Fishing boat"
+              "zh": "渔船与钓鱼艇",
+              "en": "Fishing & angling boat"
             }
           },
           {
@@ -134,6 +134,13 @@
             "label": {
               "zh": "柴油",
               "en": "Diesel"
+            }
+          },
+          {
+            "value": "gasoline",
+            "label": {
+              "zh": "汽油",
+              "en": "Gasoline"
             }
           },
           {

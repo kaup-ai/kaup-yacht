@@ -51,6 +51,18 @@ test("sort uses price, date and relevance", () => {
   assert.equal(C.sortProducts(items, "updated", "")[0].id, "b");
   assert.equal(C.sortProducts(items, "relevance", "yacht")[0].id, "a");
 });
+test("quote-only products sort after priced products", () => {
+  const quoteOnly = {
+    ...items[0],
+    id: "quote",
+    trade: undefined,
+    updated_at: "2026-10-03",
+  };
+  assert.deepEqual(
+    C.sortProducts([quoteOnly, ...items], "price", "").map((p) => p.id),
+    ["a", "b", "quote"],
+  );
+});
 test("coatings compliance required", () => {
   const errors = C.validateProduct({
     category_id: "coatings",
@@ -125,7 +137,7 @@ test("nested corrupt inquiry attachments rejected before rendering", () => {
   );
 });
 test("incomplete drafts remain structurally valid", () => {
-  const p = require("../mock/products.json")[8];
+  const p = require("../mock/products.json").find((x) => x.id === "p09");
   p.status = "draft";
   p.compliance = {};
   assert.equal(

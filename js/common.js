@@ -114,7 +114,19 @@ const U = (window.MarineUI = {
     );
   },
   card(p) {
-    return `<article class="product-card"><a class="card-image" href="${this.url("product.html", { id: p.id })}"><img src="${this.e(this.img(p))}" data-alt-zh="${this.e(p.i18n?.zh?.title)}" data-alt-en="${this.e(p.i18n?.en?.title)}" alt="${this.e(p.i18n?.[this.lang]?.title || "")}" loading="lazy"><span class="image-label">${this.bi(this.cat(p.category_id)?.name)}</span></a><div class="card-content"><div class="card-cert">${this.badges(p)}</div><a class="card-title" href="${this.url("product.html", { id: p.id })}">${this.bi({ zh: p.i18n.zh.title, en: p.i18n.en.title })}</a><div class="card-supplier">${this.e(p.supplier.country || "")} · ${this.bi(p.supplier.name)}</div><div class="card-price">$${Number(p.trade.price_min).toLocaleString()} <small>– $${Number(p.trade.price_max).toLocaleString()}</small></div><div class="card-bottom"><span>${this.tr("moq")} ${this.e(p.trade.moq)} ${this.tr("unit_" + p.trade.unit)}</span><a data-i18n-aria="rfq" aria-label="${this.e(this.t("rfq"))}" href="${this.url("rfq.html", { product: p.id })}">↗</a></div></div></article>`;
+    const trade = p.trade || {};
+    const min = Number(trade.price_min);
+    const max = Number(trade.price_max);
+    const hasPrice = Number.isFinite(min) && min > 0;
+    const price = hasPrice
+      ? `<div class="card-price">$${min.toLocaleString()} <small>– $${(Number.isFinite(max) ? max : min).toLocaleString()}</small></div>`
+      : `<div class="card-price quote">${this.tr("priceOnRequest")}</div>`;
+    const tradeSummary =
+      trade.moq != null && trade.unit
+        ? `<span>${this.tr("moq")} ${this.e(trade.moq)} ${this.tr("unit_" + trade.unit)}</span>`
+        : `<span>${this.tr("quoteConfirm")}</span>`;
+    const supplier = [p.supplier.country ? this.e(p.supplier.country) : "", this.bi(p.supplier.name)].filter(Boolean).join(" · ");
+    return `<article class="product-card"><a class="card-image" href="${this.url("product.html", { id: p.id })}"><img src="${this.e(this.img(p))}" data-alt-zh="${this.e(p.i18n?.zh?.title)}" data-alt-en="${this.e(p.i18n?.en?.title)}" alt="${this.e(p.i18n?.[this.lang]?.title || "")}" loading="lazy"><span class="image-label">${this.bi(this.cat(p.category_id)?.name)}</span></a><div class="card-content"><div class="card-cert">${this.badges(p)}</div><a class="card-title" href="${this.url("product.html", { id: p.id })}">${this.bi({ zh: p.i18n.zh.title, en: p.i18n.en.title })}</a><div class="card-supplier">${supplier}</div>${price}<div class="card-bottom">${tradeSummary}<a data-i18n-aria="rfq" aria-label="${this.e(this.t("rfq"))}" href="${this.url("rfq.html", { product: p.id })}">↗</a></div></div></article>`;
   },
   empty(title, desc, link = "products.html", label = "browse") {
     return `<div class="empty"><div class="empty-icon">⌁</div><h2>${this.tr(title)}</h2><p>${this.tr(desc)}</p><a class="button" href="${this.url(link)}">${this.tr(label)}</a></div>`;

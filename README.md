@@ -48,6 +48,8 @@ Node.js 仅用于运行测试，不是网站运行依赖。
 
 实际页面加载 `mock/data.js`。修改 `mock/categories.json` 或 `mock/products.json` 后，需要同步更新 `mock/data.js`。
 
+真实整船源数据位于 `mock/yacht-products.json`，合并到 `mock/products.json` 后必须同步生成 `mock/data.js`。画册资料来源、待核实参数与更新规则见 `docs/yacht-content-update.md`。
+
 ## 演示说明
 
 这是一个纯前端演示，账户、草稿、商品和询盘数据保存在浏览器 `localStorage` 中。认证、图片上传、邮件通知和询盘附件均为模拟功能，不会发送或上传到服务器。

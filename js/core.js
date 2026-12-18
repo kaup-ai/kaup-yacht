@@ -59,14 +59,20 @@
       });
     },
     sortProducts(products, sort, q) {
-      return [...products].sort((a, b) =>
-        sort === "price"
-          ? (Number(a.trade?.price_min) || 0) -
-            (Number(b.trade?.price_min) || 0)
-          : sort === "relevance"
-            ? score(b, q) - score(a, q)
-            : Date.parse(b.updated_at) - Date.parse(a.updated_at),
-      );
+      const price = (p) => {
+        const value = Number(p.trade?.price_min);
+        return Number.isFinite(value) && value > 0 ? value : Infinity;
+      };
+      return [...products].sort((a, b) => {
+        if (sort === "price") {
+          const pa = price(a);
+          const pb = price(b);
+          if (pa !== pb) return pa - pb;
+        }
+        return sort === "relevance"
+          ? score(b, q) - score(a, q)
+          : Date.parse(b.updated_at) - Date.parse(a.updated_at);
+      });
     },
     validateProduct(p) {
       const e = [];

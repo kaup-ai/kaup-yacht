@@ -446,6 +446,11 @@ main {
   font-size: 12px;
   color: var(--muted);
 }
+.card-price.quote {
+  color: var(--ocean);
+  font-size: 18px;
+  font-weight: 650;
+}
 .card-bottom {
   display: flex;
   justify-content: space-between;
@@ -720,30 +725,61 @@ footer {
   grid-template-columns: 1fr 1fr;
   gap: 34px;
 }
+.detail-top > * {
+  min-width: 0;
+}
 .gallery-main {
   background: #e6eef0;
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
   aspect-ratio: 1.36;
+  position: relative;
 }
 .gallery-main img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #f7f9fa;
+}
+.gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: #0f2938e6;
+  color: white;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .thumbnails {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: 12px;
+  padding: 2px 2px 9px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 .thumbnails button {
   border: 1px solid var(--line);
   padding: 0;
   background: white;
   border-radius: 3px;
+  flex: 0 0 88px;
+  height: 66px;
   width: 88px;
   overflow: hidden;
+  scroll-snap-align: start;
+}
+.thumbnails button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f4f7f8;
 }
 .thumbnails button.selected {
   border: 2px solid var(--ocean);
@@ -763,6 +799,14 @@ footer {
   color: var(--navy);
   font-weight: 750;
 }
+.price-panel.quote {
+  background: #f4f8f8;
+  border: 1px solid #d9e6e7;
+}
+.price-panel.quote .price {
+  font-size: 26px;
+  color: var(--ocean);
+}
 .muted {
   color: var(--muted);
   font-size: 13px;
@@ -772,6 +816,9 @@ footer {
   grid-template-columns: repeat(3, 1fr);
   gap: 15px;
   margin: 23px 0;
+}
+.detail-trade.single {
+  grid-template-columns: 1fr;
 }
 .detail-trade small {
   display: block;
@@ -803,6 +850,11 @@ footer {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 20px;
+}
+.panel > p > span[data-zh] {
+  display: block;
+  white-space: pre-line;
+  line-height: 1.85;
 }
 .param-table {
   width: 100%;
