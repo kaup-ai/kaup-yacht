@@ -42,11 +42,11 @@ test("seed JS equals JSON references and contains the expected catalog", () => {
     d.products.filter((p) => p.category_id === "boats"),
     JSON.parse(fs.readFileSync("mock/yacht-products.json")),
   );
-  assert.equal(d.products.length, 27);
+  assert.equal(d.products.length, 57);
   for (const cat of d.categories) {
     assert.equal(
       d.products.filter((p) => p.category_id === cat.id).length,
-      cat.id === "boats" ? 15 : 4,
+      cat.id === "boats" ? 45 : 4,
     );
     assert.ok(cat.subcategories.length);
     for (const f of cat.fields) assert.ok(f.label.zh && f.label.en);
@@ -61,17 +61,25 @@ test("brochure boats stay quote-only and preserve missing source facts", () => {
   const boats = JSON.parse(
     JSON.stringify(c.window.MarineData.products),
   ).filter((p) => p.category_id === "boats");
-  assert.equal(boats.length, 15);
+  assert.equal(boats.length, 45);
   for (const p of boats) {
     assert.equal(p.trade, undefined, p.id);
     assert.deepEqual(p.certifications, [], p.id);
     assert.equal(p.supplier.verified, null, p.id);
-    assert.ok(p.parameters.specs.length >= 7, p.id);
+    assert.ok(p.parameters.specs.length >= 2, p.id);
     assert.ok(p.media.every((file) => file.startsWith("assets/media/yachts/")));
   }
   assert.equal(boats.find((p) => p.id === "ow-53").parameters.speed, null);
   assert.equal(
     boats.find((p) => p.id === "haifa-dz1600-45").parameters.power,
+    null,
+  );
+  assert.equal(
+    boats.find((p) => p.id === "poseidon-customs").parameters.length,
+    null,
+  );
+  assert.equal(
+    boats.find((p) => p.id === "gospel-house-boat").parameters.length,
     null,
   );
 });
@@ -98,6 +106,36 @@ test("every boat gallery keeps the complete set of brochure images", () => {
     "haifa-dz1600-405": 3,
     "haifa-dz2100": 3,
     "haifa-dz2400": 3,
+    "gospel-easy-craft-625": 7,
+    "gospel-easy-craft-750": 6,
+    "gospel-easy-craft-900": 10,
+    "gospel-profisher-625": 7,
+    "gospel-profisher-750": 5,
+    "gospel-center-cabin-625": 8,
+    "gospel-center-cabin-750": 8,
+    "gospel-center-cabin-1100": 7,
+    "gospel-cuddy-cabin": 9,
+    "gospel-lifestyle-900": 12,
+    "gospel-lifestyle-1100": 10,
+    "gospel-catamaran-790": 5,
+    "gospel-catamaran-880": 4,
+    "gospel-landing-craft-790": 5,
+    "gospel-landing-craft-1000": 3,
+    "gospel-landing-craft-1100": 6,
+    "gospel-pontoon-580": 2,
+    "gospel-pontoon-700": 3,
+    "gospel-house-boat": 6,
+    "poseidon-fishing": 5,
+    "poseidon-pontoon": 4,
+    "poseidon-house": 4,
+    "poseidon-passenger": 4,
+    "poseidon-fire-rescue": 2,
+    "poseidon-border-patrol": 4,
+    "poseidon-maritime-enforcement": 2,
+    "poseidon-customs": 4,
+    "poseidon-fisheries": 2,
+    "poseidon-landing-craft": 2,
+    "poseidon-wind-om": 2,
   };
   for (const p of boats) {
     assert.equal(p.media.length, expected[p.id], p.id);
@@ -130,6 +168,49 @@ test("boat introductions retain source copy and use idiomatic bilingual prose", 
     assert.ok(p.i18n.en.description.includes("All-Round Pioneer"), p.id);
     assert.ok(p.i18n.zh.description.includes("近海作业的全能先锋"), p.id);
   }
+  assert.ok(
+    byId["gospel-easy-craft-625"].i18n.en.description.includes(
+      "multi-purpose aluminum fishing boat",
+    ),
+  );
+  assert.ok(
+    byId["gospel-easy-craft-625"].i18n.zh.description.includes(
+      "6.25 m",
+    ),
+  );
+  assert.ok(
+    byId["gospel-center-cabin-1100"].i18n.en.description.includes(
+      "hull length exceeds the printed overall length",
+    ),
+  );
+  assert.ok(
+    byId["poseidon-customs"].i18n.zh.description.includes(
+      "不使用演示值",
+    ),
+  );
+});
+test("Gospel and Poseidon brochure facts remain traceable and distinct", () => {
+  const boats = JSON.parse(
+    fs.readFileSync("mock/yacht-products.json", "utf8"),
+  );
+  const byId = Object.fromEntries(boats.map((p) => [p.id, p]));
+  const gospel = boats.filter((p) => p.supplier.id === "gospel");
+  const poseidon = boats.filter((p) => p.supplier.id === "poseidon");
+  assert.equal(gospel.length, 19);
+  assert.equal(poseidon.length, 11);
+  assert.equal(gospel[0].supplier.products_count, 19);
+  assert.equal(poseidon[0].supplier.products_count, 11);
+  for (const p of [...gospel, ...poseidon]) {
+    assert.equal(p.parameters.material, "Aluminum", p.id);
+    assert.equal(p.parameters.power, null, p.id);
+    assert.equal(p.trade, undefined, p.id);
+  }
+  assert.equal(byId["gospel-easy-craft-750"].parameters.length, 7.7);
+  assert.equal(byId["gospel-catamaran-880"].parameters.length, 8.8);
+  assert.equal(byId["gospel-center-cabin-1100"].parameters.length, 11);
+  assert.equal(byId["poseidon-border-patrol"].parameters.speed, 60);
+  assert.equal(byId["gospel-house-boat"].parameters.length, null);
+  assert.equal(byId["gospel-house-boat"].parameters.speed, null);
 });
 test("all centralized UI dictionary entries have Chinese and English", () => {
   const c = { window: {} };
