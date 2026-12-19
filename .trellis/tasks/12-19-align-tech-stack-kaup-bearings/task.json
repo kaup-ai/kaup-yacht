@@ -3,7 +3,7 @@
   "name": "align-tech-stack-kaup-bearings",
   "title": "Align kaup-yacht tech stack and product IA with kaup-bearings",
   "description": "Migrate kaup-yacht onto the Nuxt 4 / TypeScript / Nuxt UI / Tailwind CSS 4 / Nuxt Content / Nuxt I18n / Nitro stack, align product IA and content with kaup-bearings (categories, suppliers, knowledge, demo editorial, SEO), and preserve existing yacht capabilities, brochure truthfulness and maritime visual direction.",
-  "status": "planning",
+  "status": "in_progress",
   "dev_type": null,
   "scope": "fullstack",
   "package": null,
