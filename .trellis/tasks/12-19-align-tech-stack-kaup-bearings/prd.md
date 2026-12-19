@@ -84,7 +84,7 @@
 ### R9 文档、许可与 GitHub 立项同步
 
 - 更新 `README.md`（运行、质量命令、演示账号、数据边界、内容模型、SEO、部署边界），新增专有 `LICENSE`、`design-system/kaup-yacht/MASTER.md` 与验证记录文档。
-- 立项时用 `gh` 在 `kaup-ai/kaup-yacht` 创建 7 个实施 Issues 与 1 个 Draft PR（分支 `feat/align-kaup-bearings-stack`，目标 `main`），PR 关联全部 Issues；实现完成后更新 PR 说明与验证证据并转为 Ready for review。
+- 立项时已用 `gh` 在 `kaup-ai/kaup-yacht` 创建 7 个实施 Issues（#2–#8）与 Draft PR #9（分支 `feat/align-kaup-bearings-stack`，目标 `main`），PR 已关联全部 Issues；实现完成后更新 PR 说明与验证证据并转为 Ready for review。
 - 上述 GitHub 立项同步规则已升级为全项目强制规则，写入 `AGENTS.md` 与 `.trellis/spec/guides/github-project-tracking.md`，适用于本仓库后续所有 Trellis 任务。
 - 不直接向 `main` 推送实现提交；不部署上线、不改 DNS。
 

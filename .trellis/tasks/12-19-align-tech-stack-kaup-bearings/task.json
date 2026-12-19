@@ -16,11 +16,11 @@
   "base_branch": "main",
   "worktree_path": null,
   "commit": null,
-  "pr_url": null,
+  "pr_url": "https://github.com/kaup-ai/kaup-yacht/pull/9",
   "subtasks": [],
   "children": [],
   "parent": null,
   "relatedFiles": [],
-  "notes": "Scope B confirmed; canonical domain https://kaupyacht.com; implementation tracked by GitHub issues and a Draft PR on feat/align-kaup-bearings-stack.",
+  "notes": "Scope B confirmed; canonical domain https://kaupyacht.com; GitHub tracking: issues #2-#8 and Draft PR #9 on feat/align-kaup-bearings-stack.",
   "meta": {}
 }

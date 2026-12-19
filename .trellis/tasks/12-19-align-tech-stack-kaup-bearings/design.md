@@ -322,7 +322,7 @@ pnpm preview
 
 - 全项目强制规则：所有 Trellis 任务在立项阶段必须使用 `gh` 创建追踪 Issues 与关联 Draft PR 后才能进入实施；规则文件为 `AGENTS.md` 与 `.trellis/spec/guides/github-project-tracking.md`。
 - 实施分支：`feat/align-kaup-bearings-stack`，目标分支 `main`；Trellis 任务目录 `.trellis/tasks/12-19-align-tech-stack-kaup-bearings`。
-- 立项阶段使用 `gh` 创建 7 个实施 Issues（覆盖工具链、领域数据、应用壳/SEO、公共 IA、知识中心、业务工作流、质量门禁/清理）并开 1 个 Draft PR，PR 说明引用全部 Issues 与 Trellis 计划文档。
+- 立项阶段已使用 `gh` 创建 7 个实施 Issues（#2 工具链、#3 领域数据、#4 应用壳/SEO、#5 公共 IA、#6 知识中心、#7 业务工作流、#8 质量门禁/清理）并打开关联全部 Issues 的 Draft PR #9（https://github.com/kaup-ai/kaup-yacht/pull/9）。
 - 每个阶段提交小而完整的 commit 到实施分支；不在 `main` 直接提交。实现完成、质量门禁通过后，将验证证据写入 PR 并请求 Review。
 
 ## Rollback and risk controls

@@ -8,12 +8,12 @@
 - [ ] 遵守全项目强制规则 `.trellis/spec/guides/github-project-tracking.md`（立项阶段用 `gh` 创建 Issues 与 Draft PR）。
 - [ ] 用户批准最终立项方案。
 - [ ] 运行 Trellis 启动命令：`python ./.trellis/scripts/task.py start .trellis/tasks/12-19-align-tech-stack-kaup-bearings`。
-- [ ] 确认 GitHub Issues 与 Draft PR 已创建并关联；PR 目标分支为 `main`。
+- [x] 确认 GitHub Issues #2–#8 与 Draft PR #9 已创建并关联；PR 目标分支为 `main`。
 - [ ] 确认 Node `v26.15.1` 与 `pnpm@10.28.2` 可用。
 
 ## Phase 0: 工程基座与工具链对齐
 
-对应 Issue：工具链与 Nuxt 4 基座。
+对应 Issue：#2 工具链与 Nuxt 4 基座。
 
 - [ ] 安装并锁定 pnpm：使用 npm/corepack 或官方方式启用 `pnpm@10.28.2`，验证 `pnpm --version`。
 - [ ] 创建 `package.json`：字段、依赖版本区间、脚本与 kaup-bearings 对齐；`name: kaup-yacht`、`private: true`、`license: UNLICENSED`、`type: module`。
@@ -39,7 +39,7 @@ pnpm build
 
 ## Phase 1: 领域模型、数据、图片资产与纯逻辑迁移
 
-对应 Issue：领域数据与 shared 层。
+对应 Issue：#3 领域数据与 shared 层。
 
 - [ ] 定义 `shared/types/catalog.ts`：类目/参数模板、产品/整船、供应商、认证/合规、RFQ、草稿、账户/资料、知识、编辑内容、SEO 与筛选类型。
 - [ ] 从现有 `mock/categories.json` 迁移 4 个类目、13 个子类、17 个字段到 `shared/data/taxonomy.ts`，并补充类目落地内容（slug、number、summary、introduction、selectionNotes、applications、faq、image）。
@@ -64,7 +64,7 @@ pnpm typecheck
 
 ## Phase 2: 应用壳层、设计系统、双语、SEO 基础与兼容重定向
 
-对应 Issue：应用壳层与 SEO 基础。
+对应 Issue：#4 应用壳层与 SEO 基础。
 
 - [ ] 实现 `app/app.vue`（`UApp` + `NuxtLayout` + `NuxtPage`）与 `app/layouts/default.vue`。
 - [ ] 在 `app/assets/css/main.css` 中导入 Tailwind CSS 4 与 Nuxt UI，迁移海事视觉令牌与基础样式（按钮、卡片、表单、badge、container、focus、reduced motion）。
@@ -89,7 +89,7 @@ pnpm build
 
 ## Phase 3: 公共产品信息架构与发现页面
 
-对应 Issue：公共产品 IA（首页、类目、产品、供应商、应用、Demo 资讯/展会）。
+对应 Issue：#5 公共产品 IA（首页、类目、产品、供应商、应用、Demo 资讯/展会）。
 
 - [ ] `app/pages/index.vue`：Hero/搜索、平台事实、4 大类入口、精选产品、应用场景、供应商网络、知识中心、Demo 资讯/展会、RFQ CTA；接入统一 SEO。
 - [ ] `app/pages/categories/[category].vue`：4 个类目落地页，SSR，H1/综述/子类/选型要点/应用/FAQ/代表产品/供应商/知识链接；非法类目 404。
@@ -114,7 +114,7 @@ pnpm build
 
 ## Phase 4: 知识/技术中心（Nuxt Content）
 
-对应 Issue：双语知识中心。
+对应 Issue：#6 双语知识中心。
 
 - [ ] 按 `design.md` 规划 7 个双语主题，创建 `content/knowledge/<slug>.en.md` 与 `<slug>.zh.md`（共 14 个文件）。
 - [ ] frontmatter 满足 `content.config.ts` Zod schema（`title`、`description`、`language`、`translationKey`、`order`、`categorySlug`），内容专业、可核实、不编造法规/认证事实。
@@ -134,7 +134,7 @@ pnpm build
 
 ## Phase 5: 买家/供应商工作流与浏览器存储
 
-对应 Issue：业务工作流迁移。
+对应 Issue：#7 业务工作流迁移。
 
 - [ ] 实现 `app/composables/useBrowserStore.ts`：`StoreResult`、客户端守卫、`unavailable/invalid/quota`、旧键 `ky_*_v1` 迁移（校验、幂等、旧键保留、损坏不覆盖）。
 - [ ] 实现 `app/composables/useDemoSession.ts`：演示账号、登录/注册、当前用户、供应商资料与审核状态、跨标签页 `storage` 同步、权限计算。
@@ -162,7 +162,7 @@ pnpm build
 
 ## Phase 6: 质量门禁、验证、文档与旧代码清理
 
-对应 Issue：质量门禁、文档与清理。
+对应 Issue：#8 质量门禁、文档与清理。
 
 - [ ] 完成全部 TS 测试迁移与新增测试（catalog/inquiries/accounts/storage/data-contract/assets/content/locale/seo）；补充必要的 Nuxt/路由/SSR 契约测试。
 - [ ] 运行完整质量命令并修复全部错误：`pnpm test`、`pnpm typecheck`、`pnpm lint`、`pnpm format:check`、`pnpm build`。
