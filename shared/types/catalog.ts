@@ -57,7 +57,7 @@ export interface ProductI18n {
 }
 
 export interface ProductSpec {
-  key: LocalizedText
+  key: LocalizedText | string
   value: string | LocalizedText | null
 }
 
@@ -190,7 +190,6 @@ export interface BuyerInquiryRecord {
   buyer?: InquiryBuyer
   status: InquiryStatus
   created_at: string
-  [key: string]: unknown
 }
 
 export interface InquiryListState {
