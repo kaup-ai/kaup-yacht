@@ -1,3 +1,5 @@
+> 2026-12-19 技术栈迁移说明：本文记录画册导入时的历史流程与数据规则。当前运行时数据位于 `shared/data/products.ts`，整船画廊位于 `public/images/yachts/`，数据/资产契约测试位于 `tests/data-contract.test.ts`、`tests/assets.test.ts` 与 `tests/content.test.ts`，使用 `pnpm test` 运行。
+
 # Gospel Boat 与波塞冬画册内容更新
 
 更新日期：2026-12-19
@@ -7,7 +9,7 @@
 - `Qingdao Gospel Boat 杨海丽.pdf`（41 页英文产品画册）
 - `波塞冬中文推广手册.pdf`（26 页中文企业及产品线画册）
 
-原始 PDF 保留在 `C:\tmp`，不复制进网页仓库。网页使用从画册嵌入图片提取并转为 WebP 的本地图片，以及按页面文字、型号展示页和参数表逐项录入的数据。
+原始 PDF 保存在本地临时目录，不复制进网页仓库。网页使用从画册嵌入图片提取并转为 WebP 的本地图片，以及按页面文字、型号展示页和参数表逐项录入的数据。
 
 ## 已发布内容
 

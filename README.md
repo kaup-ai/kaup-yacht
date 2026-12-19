@@ -1,59 +1,125 @@
 # KAUP YACHT 御海行
 
-面向摩托艇、游艇、钓鱼艇、游钓艇及配件采购的跨境 B2B 前端原型，覆盖售前选型、出口交付与售后支持。
+面向摩托艇、游艇、钓鱼艇、游钓艇及配件、涂料与售后服务采购的跨境 B2B 前端原型。项目已迁移到与 `kaup-bearings` 对齐的 Nuxt 4 工程栈，同时保留原有游艇业务能力、画册事实边界与海事视觉方向。
 
-项目使用原生 HTML、CSS 和 JavaScript，无需安装依赖或构建。
+## 技术栈
 
-## 功能
+- Nuxt 4 + Vue 3 + TypeScript（strict）
+- Nuxt UI 4 + Tailwind CSS 4 + Lucide 图标
+- Nuxt Content 3 + Nuxt I18n 10
+- Nitro SSR + pnpm 10.28.2
+- Node.js 内置测试运行器（`node --test`）
+- ESLint、Prettier、vue-tsc
 
-- 中英文切换，整船、配件设备、涂装养护和售前售后分类浏览
-- 多条件筛选、排序和商品详情展示
-- 海外买家与供应商模拟登录、注册和企业资料
-- 商品发布、图片预览、草稿保存和合规校验
-- 买家询盘、供应商回复及询盘状态跟踪
+## 环境要求
 
-## 本地运行
+- Node.js 26.x
+- pnpm 10.28.2（见 `package.json` 的 `packageManager`）
 
-在项目目录执行：
+## 本地开发
 
-```sh
-./start.command
+```bash
+pnpm install
+pnpm dev
 ```
 
-或直接启动静态服务器：
+打开 <http://localhost:3000>。
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+## 质量命令
+
+```bash
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm build
+pnpm preview
 ```
 
-然后访问 <http://127.0.0.1:4173/>。
+需要自动格式化时执行 `pnpm format`。
 
-## 测试
+## 演示账号
 
-```sh
-node --test tests/*.test.cjs
-```
+| 角色   | 邮箱                      | 密码       |
+| ------ | ------------------------- | ---------- |
+| 买家   | `buyer@kaupyacht.demo`    | `Demo123!` |
+| 供应商 | `supplier@kaupyacht.demo` | `Demo123!` |
 
-Node.js 仅用于运行测试，不是网站运行依赖。
+演示账号只解锁浏览器本地演示状态，不是生产认证。
 
-## 目录
+## 演示流程
 
-| 路径 | 说明 |
-| --- | --- |
-| `*.html` | 页面入口 |
-| `js/` | 页面逻辑、账户、数据和国际化 |
-| `mock/` | 示例类目与商品数据 |
-| `assets/` | 样式和 WebP 图片 |
-| `tests/` | Node.js 测试 |
+1. 以买家账号登录，打开任意产品详情页并提交 RFQ。
+2. 打开「我的询盘」查看刚提交的记录、状态筛选和详情。
+3. 退出后以供应商账号登录，在「询盘收件箱」打开询盘（自动标记为已读）并保存回复。
+4. 重新以买家账号登录，在「我的询盘」查看供应商回复与已回复状态。
+5. 以供应商账号进入「企业资料」编辑并保存资料，可点击「模拟审核通过」体验状态变化。
+6. 进入「发布供应」选择类目、填写双语字段、保存草稿或提交商品；草稿和已发布商品可在「我的商品」继续编辑。
 
-实际页面加载 `mock/data.js`。修改 `mock/categories.json` 或 `mock/products.json` 后，需要同步更新 `mock/data.js`。
+## 页面与路由
 
-真实整船源数据位于 `mock/yacht-products.json`，合并到 `mock/products.json` 后必须同步生成 `mock/data.js`。画册资料来源、待核实参数与更新规则见 `docs/yacht-content-update.md`。
+英文路由位于根路径，中文路由位于 `/zh/` 前缀下。
 
-2026-12-19 新增的 Gospel Boat 与波塞冬画册来源、型号对应页和缺失值处理见 `docs/gospel-poseidon-content-update.md`。
+| 路由                                                             | 说明                                                                    | 索引策略          |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------- |
+| `/`、`/zh`                                                       | 首页：搜索、类目、精选产品、应用场景、供应商、知识、演示资讯/展会与 RFQ | `index, follow`   |
+| `/categories/[category]`                                         | 4 个类目落地页（`boats`、`equipment`、`coatings`、`services`）          | `index, follow`   |
+| `/products`                                                      | 产品目录：URL 同步筛选、排序、分页                                      | `noindex, follow` |
+| `/products/[slug]`                                               | 产品详情：画廊、参数、合规、认证弹层、供应商、相关产品与询盘入口        | `noindex, follow` |
+| `/suppliers`、`/suppliers/[slug]`                                | 8 个供应商的目录与能力档案                                              | `noindex, follow` |
+| `/knowledge`、`/knowledge/[slug]`                                | 7 个双语知识/技术主题（Nuxt Content）                                   | `index, follow`   |
+| `/news`、`/news/[slug]`                                          | 4 条演示资讯                                                            | `noindex, follow` |
+| `/exhibitions`、`/exhibitions/[slug]`                            | 4 个演示展会                                                            | `noindex, follow` |
+| `/auth/buyer`、`/auth/supplier`                                  | 买家/供应商登录与注册                                                   | `noindex, follow` |
+| `/company`、`/publish`、`/supplier`、`/rfq`、`/my-rfq`、`/inbox` | 私有演示工作流                                                          | `noindex, follow` |
 
-## 演示说明
+旧静态 `*.html` 路由由 Nitro 中间件以 302 重定向到对应新路径，保留查询参数并将 `lang=zh` 映射为 `/zh` 前缀。
 
-这是一个纯前端演示，账户、草稿、商品和询盘数据保存在浏览器 `localStorage` 中。认证、图片上传、邮件通知和询盘附件均为模拟功能，不会发送或上传到服务器。
+## 数据与内容边界
 
-商品、价格、供应商和认证信息均为示例数据。清除浏览器站点数据后，本地创建的演示内容也会被删除。
+- 目录包含 4 个一级类目、13 个子类、17 个类目参数字段与 57 件产品：45 艘整船，以及配件/设备、涂装/养护、售前/售后服务各 4 件。
+- 运行时图片共 305 张 WebP，位于 `public/images/`。
+- 供应商档案共 8 个：`oceanwalker`、`haifa`、`gospel`、`poseidon` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商。
+- 画册整船保持询价型：不显示价格、MOQ、交期、贸易术语或证书；`verified` 保持 `null`；未在画册中提供的参数保持空值，不以演示值补齐。
+- 知识中心内容位于 `content/knowledge/`，共 7 个中英双语主题；演示资讯与展会位于 `shared/data/editorial.ts`，均带 `demo: true` 与界面 Demo 标签。
+- 演示数据与业务逻辑位于 `shared/data/`、`shared/types/`、`shared/utils/`；Nuxt 页面与组件位于 `app/`。
+- 真实认证、支付、数据库、邮件发送、文件上传/下载与生产审核后台不在当前范围内。附件只记录文件名、类型与大小；上传只做本地预览或文件名占位。
+
+## 浏览器存储与兼容
+
+所有浏览器状态通过 `app/composables/useBrowserStore.ts` 访问，读写返回明确的 `StoreResult<T>` 错误（`unavailable`、`invalid`、`quota`），失败时不会显示虚假成功。
+
+版本化键：
+
+| 键                       | 用途                       |
+| ------------------------ | -------------------------- |
+| `ky_session_v1`          | 当前演示登录身份           |
+| `ky_accounts_v1`         | 已注册的演示账号           |
+| `ky_supplier_profile_v1` | 供应商企业资料             |
+| `ky_drafts_v1`           | 供应商草稿与已发布商品     |
+| `ky_rfqs_v1`             | 买家询盘、供应商回复与状态 |
+
+首次加载时会校验并迁移旧键（`current_user`、`accounts`、`supplier_profile`、`draft_products`、`rfq_drafts`）到对应 `ky_*_v1` 键；旧键保留用于回退，损坏数据不会被覆盖。
+
+## SEO 与索引
+
+- Canonical 基础域名为 `https://kaupyacht.com`，可通过 `NUXT_PUBLIC_SITE_URL` 覆盖。
+- 每页输出 title、description、canonical、reciprocal `hreflang`（en / zh-CN / x-default）、Open Graph、Twitter、robots 与适用 JSON-LD。
+- `/robots.txt` 与 `/sitemap.xml` 由 Nitro 服务端路由生成；sitemap 仅包含首页、4 个类目页、知识索引与 7 个知识主题（中英共 26 个 URL）。
+- 产品、供应商、演示资讯/展会与私有工作台页面均为 `noindex, follow`，且不进入 sitemap。
+
+## 部署边界
+
+- `pnpm build` 生成 Nitro Node 服务端产物，可使用 `pnpm preview` 本地预览。
+- 本仓库不执行线上部署、不修改 DNS 或托管配置；生产使用 `NUXT_PUBLIC_SITE_URL` 指定正式域名。
+- 上线前需接入真实身份认证、持久化数据库、文件存储、邮件通知与内容审核流程。
+
+## 许可
+
+源码与内容归 Dalian Kaup Technology Co., Ltd. 专有，详见 [LICENSE](LICENSE)。项目为私有包（`private: true`、`license: UNLICENSED`）。
+
+## Trellis 与 GitHub 工作流
+
+本项目由 Trellis 管理。所有 Trellis 任务在立项阶段必须通过 GitHub CLI（`gh`）创建追踪 Issues 与关联 Draft PR，规则见 [AGENTS.md](AGENTS.md) 与 [.trellis/spec/guides/github-project-tracking.md](.trellis/spec/guides/github-project-tracking.md)。
+
+当前技术栈对齐任务位于 `.trellis/tasks/12-19-align-tech-stack-kaup-bearings/`，跟踪 PR 为 #9。设计规范见 [design-system/kaup-yacht/MASTER.md](design-system/kaup-yacht/MASTER.md)，验证记录见 [docs/verification.md](docs/verification.md)。

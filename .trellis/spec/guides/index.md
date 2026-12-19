@@ -23,6 +23,7 @@ These guides help you **ask the right questions before coding**.
 |-------|---------|-------------|
 | [Code Reuse Thinking Guide](./code-reuse-thinking-guide.md) | Identify patterns and reduce duplication | When you notice repeated patterns |
 | [Cross-Layer Thinking Guide](./cross-layer-thinking-guide.md) | Think through data flow across layers | Features spanning multiple layers |
+| [GitHub Project Tracking](./github-project-tracking.md) | Mandatory gh Issues + Draft PR at project initiation | When creating or planning any Trellis task |
 
 ---
 
@@ -95,3 +96,10 @@ Found a new "didn't think of that" moment? Add it to the relevant guide.
 ---
 
 **Core Principle**: 30 minutes of thinking saves 3 hours of debugging.
+
+## Mandatory Project Workflow
+
+Before starting implementation on any Trellis task, follow [GitHub Project Tracking](./github-project-tracking.md):
+
+- [ ] Create tracking GitHub Issues with `gh` during project initiation
+- [ ] Open a Draft PR linked to all tracking Issues before implementation
