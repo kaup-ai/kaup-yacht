@@ -425,8 +425,8 @@ function validateCategoryField(field: CategoryField): string | null {
   return null
 }
 
-function validateTradeField(value: string): string | null {
-  const text = value.trim()
+function validateTradeField(value: string | number): string | null {
+  const text = String(value ?? '').trim()
   if (!text) return 'required'
   const numeric = Number(text)
   if (!Number.isFinite(numeric) || numeric <= 0) return 'validNumber'

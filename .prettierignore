@@ -11,9 +11,3 @@ docs
 .claude
 .codex
 AGENTS.md
-js
-mock
-assets
-*.html
-tests/*.cjs
-README.md
