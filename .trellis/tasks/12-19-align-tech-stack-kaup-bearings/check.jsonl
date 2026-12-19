@@ -1,0 +1,6 @@
+{"file":".trellis/spec/guides/index.md","reason":"Check-stage thinking triggers for cross-layer and reuse review."}
+{"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Verify layer boundaries and data contracts across shared, app, server and storage."}
+{"file":".trellis/spec/guides/code-reuse-thinking-guide.md","reason":"Check for duplicated domain logic and divergent constants during migration."}
+{"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-bearings-tech-stack.md","reason":"Reference stack/IA/testing target for verification."}
+{"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-bearings-conventions.md","reason":"Quality, accessibility, SEO and browser-store conventions to verify against."}
+{"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-yacht-invariants.md","reason":"Behavioral and content parity checklist for regression checks."}
