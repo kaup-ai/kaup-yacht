@@ -4,3 +4,4 @@
 {"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-bearings-tech-stack.md","reason":"Reference stack/IA/testing target for verification."}
 {"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-bearings-conventions.md","reason":"Quality, accessibility, SEO and browser-store conventions to verify against."}
 {"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-yacht-invariants.md","reason":"Behavioral and content parity checklist for regression checks."}
+{"file":".trellis/spec/guides/github-project-tracking.md","reason":"Verify mandatory GitHub Issues and Draft PR tracking exists and links are complete."}

@@ -5,6 +5,7 @@
 
 ## Prerequisites
 
+- [ ] 遵守全项目强制规则 `.trellis/spec/guides/github-project-tracking.md`（立项阶段用 `gh` 创建 Issues 与 Draft PR）。
 - [ ] 用户批准最终立项方案。
 - [ ] 运行 Trellis 启动命令：`python ./.trellis/scripts/task.py start .trellis/tasks/12-19-align-tech-stack-kaup-bearings`。
 - [ ] 确认 GitHub Issues 与 Draft PR 已创建并关联；PR 目标分支为 `main`。

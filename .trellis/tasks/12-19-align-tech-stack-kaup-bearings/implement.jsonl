@@ -3,3 +3,4 @@
 {"file":".trellis/tasks/12-19-align-tech-stack-kaup-bearings/research/kaup-yacht-invariants.md","reason":"Existing kaup-yacht data, content, storage, workflow and 48-test invariants that must remain true after migration."}
 {"file":".trellis/spec/guides/cross-layer-thinking-guide.md","reason":"Preserve contracts across shared domain, app UI, Nitro SEO and browser storage layers."}
 {"file":".trellis/spec/guides/code-reuse-thinking-guide.md","reason":"Keep filtering, validation, SEO and permission logic reused rather than duplicated across pages."}
+{"file":".trellis/spec/guides/github-project-tracking.md","reason":"Project-wide mandatory rule for gh Issues and Draft PR at project initiation."}
