@@ -154,3 +154,82 @@ export function paginateProducts<T>(items: T[], page: number, size = 6): T[] {
 export function totalPages(count: number, size = 6): number {
   return Math.max(1, Math.ceil(count / size))
 }
+
+export interface CatalogQueryState {
+  filters: ProductFilter
+  sort: ProductSort
+  page: number
+}
+
+function firstQueryValue(value: unknown): string {
+  if (Array.isArray(value)) return value.length ? String(value[0] ?? '') : ''
+  return value === null || value === undefined ? '' : String(value)
+}
+
+export function parseCatalogQuery(query: Record<string, unknown>): CatalogQueryState {
+  const filters: ProductFilter = {
+    category: '',
+    subcategory: '',
+    q: '',
+    cert: [],
+    params: {},
+  }
+  let sort: ProductSort = 'updated'
+  let page = 1
+  for (const [key, raw] of Object.entries(query)) {
+    const value = firstQueryValue(raw)
+    if (key === 'category') filters.category = value
+    else if (key === 'subcategory') filters.subcategory = value
+    else if (key === 'q') filters.q = value
+    else if (key === 'cert') filters.cert = value.split(',').filter(Boolean)
+    else if (key === 'sort') {
+      if (value === 'updated' || value === 'relevance' || value === 'price') sort = value
+    } else if (key === 'page') {
+      page = pageNumber(value)
+    } else if (key.startsWith('p_')) {
+      const name = key.slice(2)
+      if (name && value) {
+        filters.params = {
+          ...filters.params,
+          [name]: value.split(',').filter(Boolean),
+        }
+      }
+    } else if (key.startsWith('min_') || key.startsWith('max_')) {
+      const side = key.startsWith('min_') ? 'min' : 'max'
+      const name = key.slice(4)
+      if (name && value !== '') {
+        const current = filters.params?.[name]
+        const range = current && !Array.isArray(current) ? current : {}
+        filters.params = {
+          ...filters.params,
+          [name]: { ...range, [side]: value },
+        }
+      }
+    }
+  }
+  return { filters, sort, page }
+}
+
+export function serializeCatalogQuery(state: CatalogQueryState): Record<string, string> {
+  const query: Record<string, string> = {}
+  const { filters } = state
+  if (filters.category) query.category = filters.category
+  if (filters.subcategory) query.subcategory = filters.subcategory
+  if (filters.q) query.q = filters.q
+  if (filters.cert?.length) query.cert = filters.cert.join(',')
+  query.sort = state.sort
+  query.page = String(pageNumber(state.page))
+  for (const [key, condition] of Object.entries(filters.params || {})) {
+    if (Array.isArray(condition)) {
+      if (condition.length) query['p_' + key] = condition.join(',')
+    } else if (condition && typeof condition === 'object') {
+      for (const side of ['min', 'max'] as const) {
+        const value = condition[side]
+        if (value !== undefined && value !== null && value !== '') {
+          query[side + '_' + key] = String(value)
+        }
+      }
+    }
+  }
+  return query
+}

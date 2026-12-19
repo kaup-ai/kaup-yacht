@@ -7,9 +7,11 @@ import {
   filterProducts,
   pageNumber,
   paginateProducts,
+  parseCatalogQuery,
   productPrimaryImage,
   relatedProducts,
   searchScore,
+  serializeCatalogQuery,
   sortProducts,
   totalPages,
   validateProduct,
@@ -202,4 +204,31 @@ test('product primary image falls back safely when no media exists', () => {
     '/images/products/p05.webp',
   )
   assert.equal(productPrimaryImage({ media: [] }), '/images/scenes/hero.webp')
+})
+
+test('catalog query parsing and serialization round-trip URL filter state', () => {
+  const state = parseCatalogQuery({
+    category: 'boats',
+    subcategory: 'yacht',
+    q: 's60',
+    cert: 'CCS,DNV',
+    sort: 'price',
+    page: '2',
+    p_material: 'FRP',
+    min_length: '5',
+    max_length: '20',
+  })
+  assert.equal(state.filters.category, 'boats')
+  assert.equal(state.filters.subcategory, 'yacht')
+  assert.equal(state.filters.q, 's60')
+  assert.deepEqual(state.filters.cert, ['CCS', 'DNV'])
+  assert.deepEqual(state.filters.params, {
+    material: ['FRP'],
+    length: { min: '5', max: '20' },
+  })
+  assert.equal(state.sort, 'price')
+  assert.equal(state.page, 2)
+
+  const serialized = serializeCatalogQuery(state)
+  assert.deepEqual(parseCatalogQuery(serialized), state)
 })
