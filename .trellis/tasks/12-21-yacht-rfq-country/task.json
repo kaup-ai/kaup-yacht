@@ -16,11 +16,11 @@
   "base_branch": "main",
   "worktree_path": null,
   "commit": null,
-  "pr_url": null,
+  "pr_url": "https://github.com/kaup-ai/kaup-yacht/pull/11",
   "subtasks": [],
   "children": [],
   "parent": null,
   "relatedFiles": [],
-  "notes": "",
+  "notes": "Tracks https://github.com/kaup-ai/kaup-yacht/issues/10",
   "meta": {}
 }
