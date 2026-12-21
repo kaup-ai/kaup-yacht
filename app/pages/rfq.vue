@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { countryName } from '#shared/utils/countries'
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
 import type { AttachmentMeta } from '#shared/types/catalog'
@@ -7,7 +8,7 @@ import { productPrimaryImage } from '#shared/utils/catalog'
 import { useDemoSession } from '~/composables/useDemoSession'
 import { useMarketplace } from '~/composables/useMarketplace'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { tr } = useLocalized()
 const localePath = useLocalePath()
 const route = useRoute()
@@ -148,7 +149,7 @@ function submit() {
   const inquiry = createInquiry({
     userId: session.value.id,
     productId: matchesProduct.value ? product.value?.id || null : null,
-    form: { ...form },
+    form: { ...form, buyer_country: countryName(form.buyer_country, locale.value) },
     attachments: attachments.value,
   })
   if (!persistInquiry(inquiry)) {
@@ -161,7 +162,6 @@ function submit() {
   form.category_id = product.value?.category_id || ''
   form.subcategory_id = product.value?.subcategory_id || ''
   form.company = session.value?.company || session.value?.name || ''
-  form.buyer_country = ''
   form.quantity = ''
   form.expected_delivery = ''
   form.message = ''
@@ -298,12 +298,12 @@ function submit() {
                 </div>
                 <div class="field">
                   <label for="rfq-country">{{ t('buyerCountry') }} <b>*</b></label>
-                  <input
-                    id="rfq-country"
+                  <CountryPicker
+                    :key="session.id"
                     v-model="form.buyer_country"
-                    type="text"
-                    :placeholder="t('countryHint')"
-                    :aria-invalid="Boolean(errors.buyer_country) || undefined"
+                    :buyer-id="session.id"
+                    :invalid="Boolean(errors.buyer_country)"
+                    @update:model-value="delete errors.buyer_country"
                   />
                   <small class="error">{{ fieldError('buyer_country') }}</small>
                 </div>

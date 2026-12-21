@@ -48,3 +48,13 @@ export function migrateBrowserStorage(): StoreResult<{ migrated: string[] }> {
   if (!storage) return { ok: false, error: 'unavailable' }
   return migrateLegacyStorage(storage)
 }
+
+// Keep the buyer's explicit RFQ preference within this tab, even on locale changes.
+export function tabStorage(): StorageLike | null {
+  if (!import.meta.client) return null
+  try {
+    return window.sessionStorage
+  } catch {
+    return null
+  }
+}
