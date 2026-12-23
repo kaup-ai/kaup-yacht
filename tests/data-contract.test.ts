@@ -58,10 +58,10 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   }
 })
 
-test('catalogue contains 57 unique products with valid taxonomy references', () => {
-  assert.equal(products.length, 57)
-  assert.equal(new Set(products.map((product) => product.id)).size, 57)
-  assert.equal(new Set(products.map((product) => product.slug)).size, 57)
+test('catalogue contains 58 unique products with valid taxonomy references', () => {
+  assert.equal(products.length, 58)
+  assert.equal(new Set(products.map((product) => product.id)).size, 58)
+  assert.equal(new Set(products.map((product) => product.slug)).size, 58)
   const categoryMap = new Map(categories.map((category) => [category.id, category]))
   const supplierSlugs = new Set(suppliers.map((supplier) => supplier.slug))
   const distribution: Record<string, number> = {}
@@ -87,7 +87,7 @@ test('catalogue contains 57 unique products with valid taxonomy references', () 
     distribution[product.category_id] = (distribution[product.category_id] ?? 0) + 1
   }
   assert.deepEqual(distribution, {
-    boats: 45,
+    boats: 46,
     equipment: 4,
     coatings: 4,
     services: 4,
@@ -121,6 +121,7 @@ test('non-boat demo listings keep trade data and certifications while coatings k
 
 const galleryCounts: Record<string, number> = {
   'ow-s60': 54,
+  'ow-s90': 35,
   'ow-x62': 16,
   'ow-53': 16,
   'haifa-w230': 3,
@@ -167,9 +168,9 @@ const galleryCounts: Record<string, number> = {
   'poseidon-wind-om': 2,
 }
 
-test('all 45 boats remain quote-only and preserve missing source values', () => {
+test('all 46 boats remain quote-only and preserve missing source values', () => {
   const boats = products.filter((product) => product.category_id === 'boats')
-  assert.equal(boats.length, 45)
+  assert.equal(boats.length, 46)
   for (const product of boats) {
     assert.equal(product.trade, undefined, product.id)
     assert.deepEqual(product.certifications, [], product.id)
@@ -327,3 +328,24 @@ test('knowledge topics, editorial entries and applications have expected counts 
 })
 
 export type { Product }
+
+test('Oceanwalker S90 matches the brochure specifications and gallery', () => {
+  const s90 = products.find((p) => p.id === 'ow-s90')
+  assert.ok(s90)
+  assert.equal(s90.supplier.supplierSlug, 'oceanwalker')
+  assert.equal(s90.parameters.length, 28)
+  assert.equal(s90.parameters.speed, 20)
+  assert.equal(s90.parameters.power, 'hybrid')
+  assert.equal(s90.parameters.material, 'FRP')
+  assert.equal(s90.parameters.specs?.find((s) => s.key.en === 'Beam')?.value, '11.6 m')
+  assert.equal(s90.parameters.specs?.find((s) => s.key.en === 'Draft')?.value, '1.24 m')
+  assert.match(s90.i18n.zh.title, /S90 混合动力双体游艇/)
+  assert.match(s90.i18n.en.title, /S90 Hybrid Power Catamaran/)
+  assert.deepEqual(
+    s90.media,
+    Array.from(
+      { length: 35 },
+      (_, i) => '/images/yachts/ow-s90-' + String(i + 1).padStart(2, '0') + '.webp',
+    ),
+  )
+})

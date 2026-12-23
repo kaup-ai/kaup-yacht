@@ -10,8 +10,8 @@ export const suppliers: Supplier[] = [
     country: null,
     city: null,
     description: t(
-      '画册列出的 Oceanwalker 动力双体游艇系列包括 S60、X62 与 53；具体配置、参数与商务条件以厂家确认为准。',
-      'The Oceanwalker brochure lists the S60, X62 and 53 power catamaran range; configurations, specifications and commercial terms require manufacturer confirmation.',
+      '画册列出的 Oceanwalker 动力双体游艇系列包括 S60、S90、X62 与 53；具体配置、参数与商务条件以厂家确认为准。',
+      'Oceanwalker brochures cover the S60, S90, X62 and 53 power catamarans. Configurations, specifications and commercial terms require manufacturer confirmation.',
     ),
     businessType: null,
     primaryCategories: ['boats'],
