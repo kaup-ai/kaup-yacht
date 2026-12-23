@@ -10,8 +10,8 @@ export const categories: Category[] = [
       en: 'Boats',
     },
     description: {
-      zh: '摩托艇、游艇、渔船、钓鱼艇与游钓艇',
-      en: 'Motorboats, yachts, fishing and sportfishing boats',
+      zh: '摩托艇、游艇、渔船、游钓艇、客船、工作船与巡逻艇',
+      en: 'Motorboats, yachts, fishing vessels, sportfishing boats, passenger boats, workboats and patrol boats',
     },
     subcategories: [
       {
@@ -40,6 +40,27 @@ export const categories: Category[] = [
         name: {
           zh: '游钓艇',
           en: 'Sportfishing boats',
+        },
+      },
+      {
+        id: 'passenger',
+        name: {
+          zh: '客船',
+          en: 'Passenger boats',
+        },
+      },
+      {
+        id: 'workboat',
+        name: {
+          zh: '工作船与引航艇',
+          en: 'Workboats & pilot boats',
+        },
+      },
+      {
+        id: 'patrol',
+        name: {
+          zh: '巡逻艇',
+          en: 'Patrol boats',
         },
       },
     ],
@@ -78,6 +99,27 @@ export const categories: Category[] = [
             label: {
               zh: '游钓艇',
               en: 'Sportfishing boat',
+            },
+          },
+          {
+            value: 'passenger',
+            label: {
+              zh: '客船',
+              en: 'Passenger boats',
+            },
+          },
+          {
+            value: 'workboat',
+            label: {
+              zh: '工作船与引航艇',
+              en: 'Workboats & pilot boats',
+            },
+          },
+          {
+            value: 'patrol',
+            label: {
+              zh: '巡逻艇',
+              en: 'Patrol boats',
             },
           },
         ],
@@ -176,8 +218,8 @@ export const categories: Category[] = [
       },
     ],
     summary: {
-      zh: '摩托艇、游艇、渔船、钓鱼艇与游钓艇',
-      en: 'Motorboats, yachts, fishing and sportfishing boats',
+      zh: '摩托艇、游艇、渔船、游钓艇、客船、工作船与巡逻艇',
+      en: 'Motorboats, yachts, fishing vessels, sportfishing boats, passenger boats, workboats and patrol boats',
     },
     introduction: {
       zh: '整船类目覆盖设计、动力与配置各异的船型。当前画册条目保持询价型展示，参数与商务条件以厂家确认和正式报价为准。',

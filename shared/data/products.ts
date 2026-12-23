@@ -2,6 +2,1496 @@ import type { Product } from '../types/catalog.ts'
 
 export const products: Product[] = [
   {
+    id: 'xigang-115',
+    slug: 'xigang-115',
+    category_id: 'boats',
+    subcategory_id: 'yacht',
+    i18n: {
+      zh: {
+        title: '西港 115 英尺豪华游艇',
+        description:
+          '西港 115 英尺游艇总长 35.37 米，型宽 8 米。画册展示了驾驶室、沙龙、用餐区、客舱、卫浴间和露天休息区，可对照照片评估接待与住宿空间。\n\n该艇定员 12 人，设计航速 22 节。计划用于沿海接待时，请提供常用泊位的宽度、靠泊水深和过夜人数，以便核对舱室布置、床位数及满载吃水。',
+      },
+      en: {
+        title: 'Xigang 115 ft Luxury Motor Yacht',
+        description:
+          'The 35.37 m Xigang has an 8 m beam. The gallery shows the helm, saloon, dining area, cabin, bathroom and open deck, giving buyers a view of both the guest spaces and the accommodations.\n\nThe coastal configuration lists 12 people on board and a design speed of 22 knots. For an overnight itinerary, share the berth width, water depth and number of overnight guests to confirm the cabin plan, berth count and loaded draft.',
+      },
+    },
+    media: [
+      '/images/yachts/xigang-115-01.webp',
+      '/images/yachts/xigang-115-02.webp',
+      '/images/yachts/xigang-115-03.webp',
+      '/images/yachts/xigang-115-04.webp',
+      '/images/yachts/xigang-115-05.webp',
+      '/images/yachts/xigang-115-06.webp',
+      '/images/yachts/xigang-115-07.webp',
+    ],
+    parameters: {
+      boat_type: 'yacht',
+      material: null,
+      length: 35.37,
+      power: null,
+      speed: 22,
+      specs: [
+        {
+          key: {
+            zh: '型宽',
+            en: 'Beam',
+          },
+          value: '8.00 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '3.80 m',
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '1.80 m',
+        },
+        {
+          key: {
+            zh: '排水量',
+            en: 'Displacement',
+          },
+          value: '172 t',
+        },
+        {
+          key: {
+            zh: '定员',
+            en: 'Persons on board',
+          },
+          value: '12',
+        },
+        {
+          key: {
+            zh: '主机功率',
+            en: 'Engine power',
+          },
+          value: '2 × 1925 hp',
+        },
+        {
+          key: {
+            zh: '设计航速',
+            en: 'Design speed',
+          },
+          value: '22 kn',
+        },
+        {
+          key: {
+            zh: '航区',
+            en: 'Operating area',
+          },
+          value: {
+            zh: '沿海航区',
+            en: 'Coastal waters',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'xigang',
+      supplierSlug: 'xigang',
+      name: {
+        zh: '威海西港游艇有限公司',
+        en: 'Weihai Xigang Yacht',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 1,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-f40b',
+    slug: 'grandsea-hd-f40b',
+    category_id: 'boats',
+    subcategory_id: 'sportfishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-F40B 12 米玻璃钢舱式游钓艇',
+        description:
+          'HD-F40B 是一款宽 3.2 米的玻璃钢舱式游钓艇，推荐配置为两台 300 马力舷外机。资料列出 10 人和 1,400 升燃油容量。\n\n安排单日海钓行程时，可以提供单程距离、钓手人数和随船装备重量，请厂家核算相应载荷下的巡航油耗和可用甲板空间。',
+      },
+      en: {
+        title: 'Grandsea HD-F40B 12 m Cabin Sportfishing Boat',
+        description:
+          'The HD-F40B combines a 3.2 m beam with a sheltered helm and twin 300 hp outboards in the recommended configuration. The specification lists 10 people and a 1,400 L fuel tank.\n\nFor a day fishing trip, give the builder the distance to the fishing grounds, party size and gear weight. Ask for cruise fuel burn at that load and a deck plan showing the available fishing positions.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-f40b-01.webp', '/images/yachts/grandsea-hd-f40b-02.webp'],
+    parameters: {
+      boat_type: 'sportfishing',
+      material: 'FRP',
+      length: 12.0,
+      power: null,
+      speed: 36,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '3.2 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.87 m',
+        },
+        {
+          key: {
+            zh: '载客人数',
+            en: 'Passengers',
+          },
+          value: '10',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 300 hp',
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '0.62 m',
+        },
+        {
+          key: {
+            zh: '燃油舱容量',
+            en: 'Fuel capacity',
+          },
+          value: '1,400 L',
+        },
+        {
+          key: {
+            zh: '重量',
+            en: 'Weight',
+          },
+          value: '3,500 kg',
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '舷外机',
+            en: 'Outboards',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-2400',
+    slug: 'grandsea-hd-2400',
+    category_id: 'boats',
+    subcategory_id: 'passenger',
+    i18n: {
+      zh: {
+        title: '丽海 HD-2400 24 米钢铝结构观光客船',
+        description:
+          'HD-2400 采用钢质船体和铝合金上层建筑，船宽 5.5 米。厂家列出 40 至 100 个座位的布置范围，画册展示了双侧座席和中间通道。\n\n观光和餐饮航线对座位间距及通道的要求不同。询价时请注明计划座位数、是否设置餐桌和码头条件，索取对应布置图及满载营运航速。20 节为最高航速。',
+      },
+      en: {
+        title: 'Grandsea HD-2400 24 m Sightseeing Passenger Boat',
+        description:
+          'The HD-2400 pairs a steel hull with an aluminum superstructure. Its 5.5 m beam accommodates a range of layouts listed at 40 to 100 seats. The brochure shows rows on either side of a central aisle.\n\nFor sightseeing or dining trips, specify the seat count, table layout and landing facilities. Request the matching seating plan and loaded service speed. The listed 20 knots is the maximum speed.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-2400-01.webp', '/images/yachts/grandsea-hd-2400-02.webp'],
+    parameters: {
+      boat_type: 'passenger',
+      material: 'Steel',
+      length: 24.0,
+      power: null,
+      speed: 20,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '5.5 m',
+        },
+        {
+          key: {
+            zh: '座位数',
+            en: 'Seats',
+          },
+          value: '40–100',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 550 hp',
+        },
+        {
+          key: {
+            zh: '上层建筑',
+            en: 'Superstructure',
+          },
+          value: {
+            zh: '铝合金',
+            en: 'Aluminum',
+          },
+        },
+        {
+          key: {
+            zh: '平均吃水',
+            en: 'Average draft',
+          },
+          value: '0.95 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '22.5 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.43 m',
+        },
+        {
+          key: {
+            zh: '排水量',
+            en: 'Displacement',
+          },
+          value: '40 t',
+        },
+        {
+          key: {
+            zh: '最高航速',
+            en: 'Maximum speed',
+          },
+          value: '20 kn',
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-190a',
+    slug: 'grandsea-hd-190a',
+    category_id: 'boats',
+    subcategory_id: 'workboat',
+    i18n: {
+      zh: {
+        title: '丽海 HD-190A 19 米铝合金引航艇',
+        description:
+          'HD-190A 采用 5083 铝合金船体，配双轴螺旋桨推进，参考动力为两台 736 千瓦主机。厂家在 18 节航速下列出的航行半径为 400 海里，最高航速为 29 节。\n\n安排引航员接送时，请注明登乘侧、目标船舶的干舷范围和海况，以便确认护舷、扶手和登乘区布置。',
+      },
+      en: {
+        title: 'Grandsea HD-190A 19 m Aluminum Pilot Boat',
+        description:
+          'The HD-190A is a 5083 aluminum pilot boat with twin shafts and two 736 kW engines in the reference configuration. The builder specifies a cruising radius of 400 nautical miles at 18 knots and a maximum speed of 29 knots.\n\nFor pilot transfers, include the preferred boarding side, freeboard range of the vessels served and local sea conditions. These details help the yard specify fenders, handrails and access to the boarding station.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-190a-01.webp', '/images/yachts/grandsea-hd-190a-02.webp'],
+    parameters: {
+      boat_type: 'workboat',
+      material: 'Aluminum',
+      length: 19.0,
+      power: null,
+      speed: 29,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '5.5 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '4+2',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 736 kW',
+        },
+        {
+          key: {
+            zh: '铝合金牌号',
+            en: 'Aluminum grade',
+          },
+          value: '5083',
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '1.2 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '18.07 m',
+        },
+        {
+          key: {
+            zh: '燃油舱容量',
+            en: 'Fuel capacity',
+          },
+          value: '4,000 L',
+        },
+        {
+          key: {
+            zh: '航行半径',
+            en: 'Cruising radius',
+          },
+          value: {
+            zh: '18 节时 400 海里',
+            en: '400 nmi at 18 kn',
+          },
+        },
+        {
+          key: {
+            zh: '最高航速',
+            en: 'Maximum speed',
+          },
+          value: '29 kn',
+        },
+        {
+          key: {
+            zh: '参考主机',
+            en: 'Reference engine',
+          },
+          value: 'Scania DI16 076M',
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '双轴螺旋桨',
+            en: 'Twin shafts with propellers',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-al-1500w',
+    slug: 'grandsea-al-1500w',
+    category_id: 'boats',
+    subcategory_id: 'workboat',
+    i18n: {
+      zh: {
+        title: '丽海 AL-1500W 15.2 米铝合金双体工作船',
+        description:
+          'AL-1500W 是一款船宽 6.2 米的双体工作船。厂家列出的平均吃水为 0.63 米，排水量为 16.21 吨，参考人员配置为 4 人。\n\n如需搭载作业设备，请给出设备重量、占地尺寸及安装位置，索取可用甲板尺寸、允许载荷和装载后的吃水数据。',
+      },
+      en: {
+        title: 'Grandsea AL-1500W 15.2 m Aluminum Utility Catamaran',
+        description:
+          'The AL-1500W is a twin-hull utility boat with a 6.2 m beam and a listed complement of four. Its average draft is 0.63 m and displacement is 16.21 tonnes.\n\nFor deck-mounted equipment, provide the weight, footprint and proposed mounting position. Ask the yard to confirm usable deck dimensions, allowable payload and draft with that equipment installed.',
+      },
+    },
+    media: ['/images/yachts/grandsea-al-1500w-01.webp', '/images/yachts/grandsea-al-1500w-02.webp'],
+    parameters: {
+      boat_type: 'workboat',
+      material: 'Aluminum',
+      length: 15.2,
+      power: null,
+      speed: 14,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '6.2 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '4',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 278 hp',
+        },
+        {
+          key: {
+            zh: '船体形式',
+            en: 'Hull form',
+          },
+          value: {
+            zh: '双体',
+            en: 'Catamaran',
+          },
+        },
+        {
+          key: {
+            zh: '平均吃水',
+            en: 'Average draft',
+          },
+          value: '0.63 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '14.1 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.58 m',
+        },
+        {
+          key: {
+            zh: '排水量',
+            en: 'Displacement',
+          },
+          value: '16.21 t',
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-p2230',
+    slug: 'grandsea-hd-p2230',
+    category_id: 'boats',
+    subcategory_id: 'fishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-P2230 22.3 米钢质商用渔船',
+        description:
+          'HD-P2230 的钢质船体宽 6.7 米，船中吃水 3.2 米。厂家列出的储鱼量为 45 吨，燃油容量为 35,000 升，人员配置为 23 人。\n\n评估航次周转时，请说明目标渔获、保鲜方式和预计海上作业天数。可向厂家索取鱼舱分隔、制冷负荷和不同装载状态下的油耗表。',
+      },
+      en: {
+        title: 'Grandsea HD-P2230 22.3 m Steel Commercial Fishing Vessel',
+        description:
+          'The HD-P2230 is a steel fishing vessel with a 6.7 m beam and a 3.2 m midship draft. The builder lists storage for 45 tonnes of catch, 35,000 L of fuel and a complement of 23.\n\nTo assess trip duration, specify the target catch, preservation method and days at sea. Request the hold arrangement, refrigeration requirements and fuel consumption at the expected departure and return loads.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-p2230-01.webp', '/images/yachts/grandsea-hd-p2230-02.webp'],
+    parameters: {
+      boat_type: 'fishing',
+      material: 'Steel',
+      length: 22.3,
+      power: null,
+      speed: 10,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '6.70 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '23',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '500 hp',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '4.50 m',
+        },
+        {
+          key: {
+            zh: '船中吃水',
+            en: 'Midship draft',
+          },
+          value: '3.2 m',
+        },
+        {
+          key: {
+            zh: '燃油舱容量',
+            en: 'Fuel capacity',
+          },
+          value: '35,000 L',
+        },
+        {
+          key: {
+            zh: '储鱼量',
+            en: 'Fish storage',
+          },
+          value: '45 t',
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-al-1800w',
+    slug: 'grandsea-al-1800w',
+    category_id: 'boats',
+    subcategory_id: 'workboat',
+    i18n: {
+      zh: {
+        title: '丽海 AL-1800W 18 米铝合金登陆工作船',
+        description:
+          'AL-1800W 的船宽为 7 米，采用 5083 铝合金，底板厚度为 6 毫米。厂家效果图展示了艏部跳板、开放式货运甲板与驾驶室位置。\n\n额定载货量列为 21 吨，人员配置为 2 至 12 人。请提供单件货物的尺寸、重量及装卸方式，分别确认跳板承载能力和人货组合限制。',
+      },
+      en: {
+        title: 'Grandsea AL-1800W 18 m Aluminum Landing Craft',
+        description:
+          'The AL-1800W has a 7 m beam and 6 mm bottom plating in 5083 aluminum. The builder’s renderings show the bow ramp, open cargo deck and wheelhouse position.\n\nThe specification lists a 21 tonne cargo capacity and a complement of 2 to 12. Share the size and weight of the heaviest item and the loading method to verify ramp capacity and the permitted combination of personnel and cargo.',
+      },
+    },
+    media: ['/images/yachts/grandsea-al-1800w-01.webp', '/images/yachts/grandsea-al-1800w-02.webp'],
+    parameters: {
+      boat_type: 'workboat',
+      material: 'Aluminum',
+      length: 18.0,
+      power: null,
+      speed: 12,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '7 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '2–12',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 200 hp',
+        },
+        {
+          key: {
+            zh: '载货量',
+            en: 'Cargo capacity',
+          },
+          value: '21 t',
+        },
+        {
+          key: {
+            zh: '铝合金牌号',
+            en: 'Aluminum grade',
+          },
+          value: '5083',
+        },
+        {
+          key: {
+            zh: '底板厚度',
+            en: 'Bottom plating',
+          },
+          value: '6 mm',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.4 m',
+        },
+        {
+          key: {
+            zh: '重量',
+            en: 'Weight',
+          },
+          value: '12 t',
+        },
+        {
+          key: {
+            zh: '图片说明',
+            en: 'Illustrations',
+          },
+          value: {
+            zh: '厂家提供的效果图',
+            en: 'Builder’s renderings',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-p1600',
+    slug: 'grandsea-hd-p1600',
+    category_id: 'boats',
+    subcategory_id: 'fishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-P1600 16.5 米钢质尾拖网渔船',
+        description:
+          'HD-P1600 是一款 16.5 米钢质尾拖网渔船，平均吃水 1.2 米。参考配置包括一台 220 马力康明斯主机、轴系螺旋桨和液压操舵系统。\n\n请根据网具尺寸、目标拖速和渔获保鲜方式，向厂家核实绞机配置、尾甲板布置及鱼舱容量。资料所列 11 节为船舶航速，拖网工况需另行确认。',
+      },
+      en: {
+        title: 'Grandsea HD-P1600 16.5 m Steel Stern Trawler',
+        description:
+          'The HD-P1600 is a steel stern trawler with a 1.2 m average draft. The reference package includes a single 220 hp Cummins engine, shaft drive and hydraulic steering.\n\nSpecify the net dimensions, target towing speed and catch preservation method to confirm the winch package, aft deck layout and hold capacity. Ask for towing performance separately from the listed vessel speed of 11 knots.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-p1600-01.webp', '/images/yachts/grandsea-hd-p1600-02.webp'],
+    parameters: {
+      boat_type: 'fishing',
+      material: 'Steel',
+      length: 16.5,
+      power: null,
+      speed: 11,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '4.80 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '6',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '220 hp',
+        },
+        {
+          key: {
+            zh: '平均吃水',
+            en: 'Average draft',
+          },
+          value: '1.2 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.8 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '14.65 m',
+        },
+        {
+          key: {
+            zh: '排水量',
+            en: 'Displacement',
+          },
+          value: '39 t',
+        },
+        {
+          key: {
+            zh: '参考主机',
+            en: 'Reference engine',
+          },
+          value: 'Cummins 6CTA8.3-M220',
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '轴系螺旋桨',
+            en: 'Shaft and propeller',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-p2600',
+    slug: 'grandsea-hd-p2600',
+    category_id: 'boats',
+    subcategory_id: 'fishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-P2600 25.5 米玻璃钢延绳钓渔船',
+        description:
+          'HD-P2600 采用玻璃钢船体，型深 3.5 米，设计吃水 2 米。鱼舱容积为 75 立方米，燃油容量为 16,000 升。画册中的两张效果图展示了侧面和俯视布局。\n\n请说明计划使用的延绳长度、收放设备和渔获冷藏方式，以便确认作业区布局、设备用电量和鱼舱可用容积。',
+      },
+      en: {
+        title: 'Grandsea HD-P2600 25.5 m FRP Longliner',
+        description:
+          'The HD-P2600 is a fiberglass longliner with a 3.5 m depth and 2 m design draft. The specification lists a 75 m³ fish hold and 16,000 L of fuel. Two renderings show the vessel from the side and above.\n\nSpecify the line length, hauling equipment and chilling method so the builder can confirm the working deck layout, electrical demand and usable hold volume.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-p2600-01.webp', '/images/yachts/grandsea-hd-p2600-02.webp'],
+    parameters: {
+      boat_type: 'fishing',
+      material: 'FRP',
+      length: 25.5,
+      power: null,
+      speed: 12,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '6.50 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '14',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '650 hp',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '3.50 m',
+        },
+        {
+          key: {
+            zh: '设计吃水',
+            en: 'Design draft',
+          },
+          value: '2.0 m',
+        },
+        {
+          key: {
+            zh: '鱼舱容积',
+            en: 'Fish hold volume',
+          },
+          value: '75 m³',
+        },
+        {
+          key: {
+            zh: '燃油舱容量',
+            en: 'Fuel capacity',
+          },
+          value: '16,000 L',
+        },
+        {
+          key: {
+            zh: '图片说明',
+            en: 'Illustrations',
+          },
+          value: {
+            zh: '厂家提供的效果图',
+            en: 'Builder’s renderings',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-f57',
+    slug: 'grandsea-hd-f57',
+    category_id: 'boats',
+    subcategory_id: 'sportfishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-F57 16 米玻璃钢舷内机游钓艇',
+        description:
+          'HD-F57 采用单台 550 马力舷内机，参考配置列有 Volvo D8-550 主机、ZF 286A 齿轮箱及 8 千瓦发电机。艇宽 3.8 米，平均吃水 0.63 米。\n\n资料分别列出 30 节航速和 200 海里航程。规划出海时，请按载客人数和钓具重量确认航程对应的巡航速度及燃油余量。',
+      },
+      en: {
+        title: 'Grandsea HD-F57 16 m Inboard Sportfishing Boat',
+        description:
+          'The HD-F57 uses a single 550 hp inboard. The reference package lists a Volvo D8-550, a ZF 286A gearbox and an 8 kW generator. Beam is 3.8 m and average draft is 0.63 m.\n\nThe builder lists 30 knots and a range of 200 nautical miles separately. For a planned trip, confirm the cruising speed and fuel reserve behind the range figure at the intended passenger and gear load.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-f57-01.webp', '/images/yachts/grandsea-hd-f57-02.webp'],
+    parameters: {
+      boat_type: 'sportfishing',
+      material: 'FRP',
+      length: 16.0,
+      power: null,
+      speed: 30,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '3.8 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.65 m',
+        },
+        {
+          key: {
+            zh: '载客人数',
+            en: 'Passengers',
+          },
+          value: '12',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '1 × 550 hp',
+        },
+        {
+          key: {
+            zh: '平均吃水',
+            en: 'Average draft',
+          },
+          value: '0.63 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '14.12 m',
+        },
+        {
+          key: {
+            zh: '排水量',
+            en: 'Displacement',
+          },
+          value: '11.8 t',
+        },
+        {
+          key: {
+            zh: '航程',
+            en: 'Range',
+          },
+          value: {
+            zh: '200 海里',
+            en: '200 nmi',
+          },
+        },
+        {
+          key: {
+            zh: '参考主机',
+            en: 'Reference engine',
+          },
+          value: 'Volvo D8-550',
+        },
+        {
+          key: {
+            zh: '参考齿轮箱',
+            en: 'Reference gearbox',
+          },
+          value: 'ZF 286A',
+        },
+        {
+          key: {
+            zh: '发电机组',
+            en: 'Generator',
+          },
+          value: '8 kW',
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '舷内机',
+            en: 'Inboard',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-f77',
+    slug: 'grandsea-hd-f77',
+    category_id: 'boats',
+    subcategory_id: 'sportfishing',
+    i18n: {
+      zh: {
+        title: '丽海 HD-F77 23.5 米玻璃钢海钓艇',
+        description:
+          'HD-F77 总长 23.5 米，船宽 5.2 米，推荐双机配置为每台 545 马力。厂家将该型号用于金枪鱼、马林鱼等大型鱼类的海钓场景。\n\n如用于包船海钓，请说明同时作钓人数、目标钓区距离和是否过夜，索取钓位间距、鱼获存放设施、床位及巡航油耗资料。',
+      },
+      en: {
+        title: 'Grandsea HD-F77 23.5 m Fiberglass Sportfishing Boat',
+        description:
+          'The HD-F77 is a 23.5 m fiberglass sportfishing boat with a 5.2 m beam and a recommended pair of 545 hp engines. The builder describes it for offshore fishing trips targeting tuna and marlin.\n\nFor a charter layout, specify how many anglers will fish at once, the distance to the grounds and any overnight stays. Ask for the spacing between fishing stations, catch storage, berths and cruise fuel burn.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-f77-01.webp', '/images/yachts/grandsea-hd-f77-02.webp'],
+    parameters: {
+      boat_type: 'sportfishing',
+      material: 'FRP',
+      length: 23.5,
+      power: null,
+      speed: 25,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '5.2 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '2.35 m',
+        },
+        {
+          key: {
+            zh: '载客人数',
+            en: 'Passengers',
+          },
+          value: '12',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 545 hp',
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-al-127p',
+    slug: 'grandsea-al-127p',
+    category_id: 'boats',
+    subcategory_id: 'patrol',
+    i18n: {
+      zh: {
+        title: '丽海 AL-127P 12.667 米铝合金巡逻艇',
+        description:
+          'AL-127P 的水线长为 11.22 米，船宽 3.258 米。厂家参考配置列出两台 Suzuki DF350APX 舷外机，人员配置标为 14+2。\n\n选型时请确认人员分工及座位图。厂家列出的 200 海里为航行半径，询价时可要求说明测试载荷及对应航速。',
+      },
+      en: {
+        title: 'Grandsea AL-127P 12.667 m Aluminum Patrol Boat',
+        description:
+          'The AL-127P has an 11.22 m waterline and a 3.258 m beam. The reference configuration pairs two Suzuki DF350APX outboards with a listed complement of 14+2.\n\nRequest the seating plan to confirm how the two groups are accommodated. The builder quotes a cruising radius of 200 nautical miles. Ask for the load and speed used to calculate that figure.',
+      },
+    },
+    media: ['/images/yachts/grandsea-al-127p-01.webp', '/images/yachts/grandsea-al-127p-02.webp'],
+    parameters: {
+      boat_type: 'patrol',
+      material: 'Aluminum',
+      length: 12.667,
+      power: null,
+      speed: 45,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '3.258 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '14+2',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 350 hp',
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '0.624 m',
+        },
+        {
+          key: {
+            zh: '水线长',
+            en: 'Waterline length',
+          },
+          value: '11.22 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '1.671 m',
+        },
+        {
+          key: {
+            zh: '参考主机',
+            en: 'Reference engine',
+          },
+          value: 'Suzuki DF350APX',
+        },
+        {
+          key: {
+            zh: '航行半径',
+            en: 'Cruising radius',
+          },
+          value: {
+            zh: '200 海里',
+            en: '200 nmi',
+          },
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '舷外机',
+            en: 'Outboards',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-al-210p',
+    slug: 'grandsea-al-210p',
+    category_id: 'boats',
+    subcategory_id: 'patrol',
+    i18n: {
+      zh: {
+        title: '丽海 AL-210P 20.46 米铝合金双断级巡逻艇',
+        description:
+          'AL-210P 采用深 V 双断级铝合金船体，参考配置为两台 Volvo D13-900 舷内柴油机，搭配表面驱动系统。船宽 5.19 米，吃水 0.87 米。\n\n人员配置范围为 11 至 15 人。请根据常用人数和靠泊条件，索取对应的座席、舱室布置以及试航载荷说明。',
+      },
+      en: {
+        title: 'Grandsea AL-210P 20.46 m Stepped-Hull Patrol Boat',
+        description:
+          'The AL-210P uses a double-stepped deep-V aluminum hull. The reference installation pairs twin Volvo D13-900 inboard diesels with surface drives. Beam is 5.19 m and draft is 0.87 m.\n\nThe listed complement ranges from 11 to 15 people. Share the normal number on board and berthing constraints to request a matching seating plan, cabin arrangement and trial load details.',
+      },
+    },
+    media: ['/images/yachts/grandsea-al-210p-01.webp', '/images/yachts/grandsea-al-210p-02.webp'],
+    parameters: {
+      boat_type: 'patrol',
+      material: 'Aluminum',
+      length: 20.46,
+      power: 'diesel',
+      speed: 46.6,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '5.19 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '11–15',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 900 hp',
+        },
+        {
+          key: {
+            zh: '船体形式',
+            en: 'Hull form',
+          },
+          value: {
+            zh: '深 V 双断级',
+            en: 'Double-stepped deep-V',
+          },
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '2.59 m',
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '0.87 m',
+        },
+        {
+          key: {
+            zh: '航程',
+            en: 'Range',
+          },
+          value: {
+            zh: '216 海里',
+            en: '216 nmi',
+          },
+        },
+        {
+          key: {
+            zh: '参考主机',
+            en: 'Reference engine',
+          },
+          value: 'Volvo D13-900',
+        },
+        {
+          key: {
+            zh: '推进形式',
+            en: 'Drive arrangement',
+          },
+          value: {
+            zh: '表面驱动',
+            en: 'Surface drives',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
+    id: 'grandsea-hd-280p',
+    slug: 'grandsea-hd-280p',
+    category_id: 'boats',
+    subcategory_id: 'patrol',
+    i18n: {
+      zh: {
+        title: '丽海 HD-280P 28 米铝合金单体巡逻艇',
+        description:
+          'HD-280P 采用深 V 形铝合金单体船体，宽 6.17 米，型深 3.43 米。厂家推荐两台 2,185 马力主机，标列航程为 550 海里。\n\n资料中的人员配置从 9 人到 19 人。请按实际轮班人数和在船时间，确认值班座位、休息舱及储物区布局，并核实所选版本的满载吃水。',
+      },
+      en: {
+        title: 'Grandsea HD-280P 28 m Aluminum Monohull Patrol Boat',
+        description:
+          'The HD-280P is a deep-V aluminum monohull with a 6.17 m beam and 3.43 m depth. The builder recommends two 2,185 hp engines and lists a range of 550 nautical miles.\n\nThe stated complement varies from 9 to 19. Specify the watch rotation and time aboard to confirm seating, rest areas and storage. Request the fully loaded draft for the selected layout.',
+      },
+    },
+    media: ['/images/yachts/grandsea-hd-280p-01.webp', '/images/yachts/grandsea-hd-280p-02.webp'],
+    parameters: {
+      boat_type: 'patrol',
+      material: 'Aluminum',
+      length: 28.0,
+      power: null,
+      speed: 29,
+      specs: [
+        {
+          key: {
+            zh: '船宽',
+            en: 'Beam',
+          },
+          value: '6.17 m',
+        },
+        {
+          key: {
+            zh: '人员配置',
+            en: 'Complement',
+          },
+          value: '9–19',
+        },
+        {
+          key: {
+            zh: '推荐动力',
+            en: 'Recommended power',
+          },
+          value: '2 × 2185 hp',
+        },
+        {
+          key: {
+            zh: '船体形式',
+            en: 'Hull form',
+          },
+          value: {
+            zh: '深 V 单体',
+            en: 'Deep-V monohull',
+          },
+        },
+        {
+          key: {
+            zh: '吃水',
+            en: 'Draft',
+          },
+          value: '1.2 m',
+        },
+        {
+          key: {
+            zh: '型深',
+            en: 'Depth',
+          },
+          value: '3.43 m',
+        },
+        {
+          key: {
+            zh: '航程',
+            en: 'Range',
+          },
+          value: {
+            zh: '550 海里',
+            en: '550 nmi',
+          },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'grandsea',
+      supplierSlug: 'grandsea',
+      name: {
+        zh: '青岛丽海船艇有限公司',
+        en: 'Qingdao Grandsea Boat Co., Ltd.',
+      },
+      country: 'China',
+      verified: null,
+      products_count: 13,
+    },
+    updated_at: '2026-12-23T07:30:00Z',
+    status: 'published',
+  },
+  {
     id: 'ow-s60',
     slug: 'ow-s60',
     category_id: 'boats',

@@ -390,6 +390,13 @@ main {
   background: #e9eff1;
   display: block;
 }
+/* Keep the bow and stern of full-width brochure views visible. */
+.card-image:has(img[src^='/images/yachts/grandsea-']),
+.card-image:has(img[src^='/images/yachts/xigang-']),
+.gallery-main:has(img[src^='/images/yachts/grandsea-']) {
+  height: auto;
+  aspect-ratio: 516 / 251;
+}
 .card-image img {
   width: 100%;
   height: 100%;

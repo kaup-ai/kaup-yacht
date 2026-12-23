@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { countryKey } from '~/utils/accountOptions'
 import type { Product } from '#shared/types/catalog'
 import { categories } from '#shared/data/taxonomy'
 import { productPrimaryImage, showProductSupplier } from '#shared/utils/catalog'
@@ -40,7 +41,7 @@ const tradeSummary = computed(() => {
       <span class="image-label">{{ category ? tr(category.name) : '' }}</span>
     </NuxtLink>
     <div class="card-content">
-      <div class="card-cert">
+      <div v-if="product.certifications.length" class="card-cert">
         <span
           v-for="cert in product.certifications"
           :key="cert.type + '-' + cert.number"
@@ -53,7 +54,9 @@ const tradeSummary = computed(() => {
         {{ title }}
       </NuxtLink>
       <div v-if="showProductSupplier(product)" class="card-supplier">
-        <span v-if="product.supplier.country">{{ product.supplier.country }} · </span>
+        <span v-if="product.supplier.country"
+          >{{ t(countryKey(product.supplier.country)) }} ·
+        </span>
         {{ tr(product.supplier.name) }}
       </div>
       <div class="card-price" :class="{ quote: !priceText }">

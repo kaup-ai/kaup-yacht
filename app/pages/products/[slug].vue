@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { countryKey } from '~/utils/accountOptions'
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
 import { suppliers } from '#shared/data/suppliers'
@@ -70,12 +71,6 @@ const complianceMissing = computed(() => {
   return category.value.fields.some(
     (field) => !String(product.value?.compliance?.[field.key] ?? '').trim(),
   )
-})
-const supplierVerifiedLabel = computed(() => {
-  const verified = product.value?.supplier.verified
-  if (verified === true) return t('verified')
-  if (verified === false) return t('unverified')
-  return t('brochureListed')
 })
 const activeIndex = computed(() => {
   if (!product.value) return 0
@@ -314,7 +309,7 @@ function unitLabel(unit?: string) {
         </div>
 
         <aside>
-          <section v-if="showProductSupplier(product)" class="panel supplier-card">
+          <section class="panel supplier-card">
             <div class="supplier-mark">
               {{
                 String(product.supplier.name.en || product.supplier.name.zh || 'S')
@@ -325,14 +320,22 @@ function unitLabel(unit?: string) {
             <div class="eyebrow">{{ t('supplierInfo') }}</div>
             <h3 style="margin-top: 10px">{{ tr(product.supplier.name) }}</h3>
             <div class="ia-badge-row">
-              <span class="badge">{{ supplierVerifiedLabel }}</span>
+              <span v-if="product.supplier.verified !== null" class="badge">{{
+                product.supplier.verified ? t('verified') : t('unverified')
+              }}</span>
               <DemoBadge v-if="supplier?.demo" :label="t('supplierDemoProfile')" />
               <DemoBadge v-else :label="t('supplierBrochureSource')" tone="brochure" />
             </div>
             <p style="margin-top: 18px">
-              {{ product.supplier.country || t('brochureSource') }}
-              <br />
-              {{ t('activeProducts') }}：{{ supplierProductCount }}
+              <template v-if="showProductSupplier(product)">
+                {{
+                  product.supplier.country
+                    ? t(countryKey(product.supplier.country))
+                    : t('brochureSource')
+                }}
+                <br />
+              </template>
+              {{ t('activeProducts') }} · {{ supplierProductCount }}
             </p>
             <NuxtLink
               v-if="supplier"
@@ -349,13 +352,6 @@ function unitLabel(unit?: string) {
               {{ t('contactSupplier') }} →
             </NuxtLink>
           </section>
-          <NuxtLink
-            v-else
-            class="button full-width"
-            :to="{ path: localePath('/rfq'), query: { product: product.id } }"
-          >
-            {{ t('productRequestQuote') }} →
-          </NuxtLink>
           <section v-if="relatedGuides.length" class="panel" style="margin-top: 18px">
             <div class="eyebrow">KNOWLEDGE</div>
             <h3 style="margin-top: 8px">{{ t('categoryKnowledge') }}</h3>

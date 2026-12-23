@@ -22,7 +22,7 @@ function assertProductText(
   assert.ok(value.description.trim().length > 0, label + '.description')
 }
 
-test('taxonomy contains four bilingual categories with thirteen subcategories and seventeen fields', () => {
+test('taxonomy contains four bilingual categories with sixteen subcategories and seventeen fields', () => {
   assert.equal(categories.length, 4)
   assert.deepEqual(
     categories.map((category) => category.id),
@@ -31,7 +31,7 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   assert.equal(new Set(categories.map((category) => category.slug)).size, 4)
   assert.equal(
     categories.reduce((sum, category) => sum + category.subcategories.length, 0),
-    13,
+    16,
   )
   assert.equal(
     categories.reduce((sum, category) => sum + category.fields.length, 0),
@@ -58,10 +58,10 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   }
 })
 
-test('catalogue contains 41 unique products with valid taxonomy references', () => {
-  assert.equal(products.length, 41)
-  assert.equal(new Set(products.map((product) => product.id)).size, 41)
-  assert.equal(new Set(products.map((product) => product.slug)).size, 41)
+test('catalogue contains 55 unique products with valid taxonomy references', () => {
+  assert.equal(products.length, 55)
+  assert.equal(new Set(products.map((product) => product.id)).size, 55)
+  assert.equal(new Set(products.map((product) => product.slug)).size, 55)
   const categoryMap = new Map(categories.map((category) => [category.id, category]))
   const supplierSlugs = new Set(suppliers.map((supplier) => supplier.slug))
   const distribution: Record<string, number> = {}
@@ -87,7 +87,7 @@ test('catalogue contains 41 unique products with valid taxonomy references', () 
     distribution[product.category_id] = (distribution[product.category_id] ?? 0) + 1
   }
   assert.deepEqual(distribution, {
-    boats: 29,
+    boats: 43,
     equipment: 4,
     coatings: 4,
     services: 4,
@@ -120,6 +120,20 @@ test('non-boat demo listings keep trade data and certifications while coatings k
 })
 
 const galleryCounts: Record<string, number> = {
+  'xigang-115': 7,
+  'grandsea-hd-f40b': 2,
+  'grandsea-hd-2400': 2,
+  'grandsea-hd-190a': 2,
+  'grandsea-al-1500w': 2,
+  'grandsea-hd-p2230': 2,
+  'grandsea-al-1800w': 2,
+  'grandsea-hd-p1600': 2,
+  'grandsea-hd-p2600': 2,
+  'grandsea-hd-f57': 2,
+  'grandsea-hd-f77': 2,
+  'grandsea-al-127p': 2,
+  'grandsea-al-210p': 2,
+  'grandsea-hd-280p': 2,
   'ow-s60': 54,
   'ow-s90': 35,
   'ow-x62': 16,
@@ -151,9 +165,9 @@ const galleryCounts: Record<string, number> = {
   'poseidon-wind-om': 2,
 }
 
-test('all 29 boats remain quote-only and preserve missing source values', () => {
+test('all 43 boats remain quote-only and preserve missing source values', () => {
   const boats = products.filter((product) => product.category_id === 'boats')
-  assert.equal(boats.length, 29)
+  assert.equal(boats.length, 43)
   for (const product of boats) {
     assert.equal(product.trade, undefined, product.id)
     assert.deepEqual(product.certifications, [], product.id)
@@ -234,12 +248,12 @@ test('withdrawn Gospel products and supplier stay out of the published catalogue
 })
 
 test('supplier directory keeps brochure brands factual and demo suppliers labelled', () => {
-  assert.equal(suppliers.length, 7)
-  assert.equal(new Set(suppliers.map((supplier) => supplier.slug)).size, 7)
-  assert.equal(new Set(suppliers.map((supplier) => supplier.sourceId)).size, 7)
+  assert.equal(suppliers.length, 9)
+  assert.equal(new Set(suppliers.map((supplier) => supplier.slug)).size, 9)
+  assert.equal(new Set(suppliers.map((supplier) => supplier.sourceId)).size, 9)
   const brochure = suppliers.filter((supplier) => supplier.source === 'brochure')
   const demo = suppliers.filter((supplier) => supplier.source === 'demo')
-  assert.equal(brochure.length, 3)
+  assert.equal(brochure.length, 5)
   assert.equal(demo.length, 4)
   for (const supplier of brochure) {
     assert.equal(supplier.verified, null, supplier.slug)
@@ -346,4 +360,36 @@ test('Haifa motorboats remain quote-only, with separate galleries and model-spec
     assert.equal(item.parameters.power, null)
     assert.equal(item.parameters.material, null)
   }
+})
+
+test('Grandsea and Xigang listings preserve brochure identity, galleries and units', () => {
+  for (const [slug, count] of [
+    ['grandsea', 13],
+    ['xigang', 1],
+  ] as const) {
+    const supplier = suppliers.find((s) => s.slug === slug)
+    assert.ok(supplier)
+    const boats = products.filter((p) => p.supplier.supplierSlug === slug)
+    assert.equal(boats.length, count)
+    for (const boat of boats) {
+      assert.deepEqual(boat.supplier.name, supplier.name)
+      assert.equal(boat.supplier.products_count, count)
+      assert.equal(boat.parameters.boat_type, boat.subcategory_id)
+      assert.ok(boat.media.every((url) => url.startsWith('/images/yachts/' + boat.id + '-')))
+      assert.doesNotMatch(JSON.stringify(boat), /[$¥￥€]|万元|售价|折扣|\b(?:RMB|CNY|USD)\b/i)
+      for (const locale of ['zh', 'en'] as const) {
+        assert.ok(boat.i18n[locale].title.toLowerCase().includes(boat.id.slice(slug.length + 1)))
+      }
+    }
+  }
+  const byId = new Map(products.map((item) => [item.id, item.parameters]))
+  assert.equal(byId.get('grandsea-hd-2400')?.material, 'Steel')
+  assert.equal(
+    byId
+      .get('grandsea-hd-190a')
+      ?.specs?.find((s) => typeof s.key !== 'string' && s.key.en === 'Recommended power')?.value,
+    '2 × 736 kW',
+  )
+  assert.equal(byId.get('xigang-115')?.length, 35.37)
+  assert.equal(byId.get('xigang-115')?.material, null)
 })

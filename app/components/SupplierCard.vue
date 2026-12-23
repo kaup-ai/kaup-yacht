@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { countryKey } from '~/utils/accountOptions'
 import type { Supplier } from '#shared/types/catalog'
 import { categories } from '#shared/data/taxonomy'
 
@@ -36,7 +37,7 @@ const categoryNames = computed(() =>
       <p v-if="supplier.description">{{ tr(supplier.description) }}</p>
       <div class="ia-card-meta">
         <span>{{ categoryNames }}</span>
-        <span v-if="supplier.country">{{ supplier.country }}</span>
+        <span v-if="supplier.country">{{ t(countryKey(supplier.country)) }}</span>
       </div>
       <NuxtLink class="ia-card-link" :to="localePath('/suppliers/' + supplier.slug)">
         {{ t('viewDetails') }}

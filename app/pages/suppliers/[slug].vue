@@ -1,11 +1,18 @@
 <script setup lang="ts">
+import { countryKey } from '~/utils/accountOptions'
 import { suppliers } from '#shared/data/suppliers'
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
 
 const route = useRoute()
 const { t } = useI18n()
-const { tr } = useLocalized()
+const { tr, isZh } = useLocalized()
+const cityNames: Record<string, string> = {
+  Qingdao: '青岛',
+  Weihai: '威海',
+  Dalian: '大连',
+  Shanghai: '上海',
+}
 const localePath = useLocalePath()
 
 const slug = computed(() => String(route.params.slug))
@@ -108,8 +115,12 @@ function categoryName(id: string) {
                 <th scope="row">{{ t('countryRegion') }}</th>
                 <td>
                   {{
-                    [current.country, current.city].filter(Boolean).join(' · ') ||
-                    t('supplierNotProvided')
+                    [
+                      current.country && t(countryKey(current.country)),
+                      current.city && isZh ? cityNames[current.city] || current.city : current.city,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ') || t('supplierNotProvided')
                   }}
                 </td>
               </tr>

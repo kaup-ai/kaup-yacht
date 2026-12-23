@@ -6,7 +6,7 @@ import type {
   ProductSort,
 } from '../types/catalog.ts'
 
-// This rule applies to product displays only. Supplier profiles and inquiry routing stay intact.
+// Hide the attribution line on cards and RFQs, and omit country in the detail sidebar.
 const hiddenProductSuppliers = new Set(['poseidon', 'haifa'])
 
 export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {
