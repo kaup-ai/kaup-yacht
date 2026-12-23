@@ -6,7 +6,7 @@ import type {
   ProductSort,
 } from '../types/catalog.ts'
 
-// Hide the attribution line on cards and RFQs, and omit country in the detail sidebar.
+// Controls the RFQ supplier name and detail sidebar country only. Product cards omit attribution for all suppliers.
 const hiddenProductSuppliers = new Set(['poseidon', 'haifa'])
 
 export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {
