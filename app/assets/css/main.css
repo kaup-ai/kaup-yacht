@@ -3079,9 +3079,16 @@ body[data-page='supplier-auth'] .page-intro {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .main-nav .container {
+    position: relative;
+  }
+  .category-menu {
+    position: static;
+  }
   .category-menu-panel {
-    left: -120px;
-    width: min(340px, 88vw);
+    top: auto;
+    left: 16px;
+    width: min(340px, 100% - 32px);
   }
   .footer-bottom {
     flex-wrap: wrap;

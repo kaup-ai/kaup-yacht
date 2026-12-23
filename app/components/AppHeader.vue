@@ -13,6 +13,34 @@ const primaryLabel = computed(() =>
   session.value?.role === 'buyer' ? t('publishPurchase') : t('publish'),
 )
 
+const categoryMenu = useTemplateRef<HTMLDetailsElement>('categoryMenu')
+
+function closeCategoryMenu() {
+  if (categoryMenu.value) categoryMenu.value.open = false
+}
+
+function dismissOutside(event: Event) {
+  const menu = categoryMenu.value
+  if (menu?.open && !event.composedPath().includes(menu)) closeCategoryMenu()
+}
+
+function escapeCategoryMenu() {
+  if (!categoryMenu.value?.open) return
+  closeCategoryMenu()
+  categoryMenu.value.querySelector('summary')?.focus()
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', dismissOutside)
+  document.addEventListener('focusin', dismissOutside)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', dismissOutside)
+  document.removeEventListener('focusin', dismissOutside)
+})
+
+watch(() => route.fullPath, closeCategoryMenu)
+
 function submitSearch() {
   const q = query.value.trim()
   return navigateTo({ path: localePath('/products'), query: q ? { q } : {} })
@@ -70,7 +98,7 @@ watch(
         <NuxtLink :to="localePath('/')" :class="{ active: isActive('/') }">
           {{ t('siteNavHome') }}
         </NuxtLink>
-        <details class="category-menu">
+        <details ref="categoryMenu" class="category-menu" @keydown.esc="escapeCategoryMenu">
           <summary>{{ t('siteNavCategories') }}</summary>
           <div class="category-menu-panel">
             <NuxtLink
@@ -78,11 +106,16 @@ watch(
               :key="category.id"
               :to="localePath('/categories/' + category.slug)"
               :class="{ active: isActive('/categories/' + category.slug) }"
+              @click="closeCategoryMenu"
             >
               <strong>{{ tr(category.name) }}</strong>
               <small>{{ tr(category.description) }}</small>
             </NuxtLink>
-            <NuxtLink :to="localePath('/products')" class="category-menu-all">
+            <NuxtLink
+              :to="localePath('/products')"
+              class="category-menu-all"
+              @click="closeCategoryMenu"
+            >
               {{ t('siteNavCategoriesAll') }} →
             </NuxtLink>
           </div>
