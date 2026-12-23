@@ -390,6 +390,9 @@ main {
   background: #e9eff1;
   display: block;
 }
+.card-image img:is([src*='/haifa-qw520-'], [src*='/haifa-qw720-'], [src*='/haifa-qw1400-']) {
+  object-fit: contain;
+}
 .card-image img {
   width: 100%;
   height: 100%;

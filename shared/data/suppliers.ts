@@ -33,8 +33,8 @@ export const suppliers: Supplier[] = [
     country: 'China',
     city: 'Dalian',
     description: t(
-      '海发产品包括 12 款玻璃钢渔船配置，以及擎威 QW320 水上重机和 QW620 水上行政跑车两款摩托艇。',
-      'The Haifa range includes 12 FRP fishing boat configurations, the Qingwei QW320 motorcycle-style personal watercraft and the QW620 executive jet car.',
+      '海发产品包括 12 款玻璃钢渔船配置，以及擎威 QW320 水上重机、QW520 水上超跑、QW620 水上行政跑车、QW720 水上大G 6×6 和 QW1400 水上擎天柱观光艇。',
+      'The Haifa range includes 12 FRP fishing boat configurations and five Qingwei models. The QW320 personal watercraft, QW520 and QW620 car-style boats, QW720 SUV-style boat and QW1400 sightseeing boat cover a range of group sizes.',
     ),
     businessType: null,
     primaryCategories: ['boats'],

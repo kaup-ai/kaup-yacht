@@ -624,6 +624,13 @@ export const products: Product[] = [
         { key: { zh: '改装后全宽', en: 'Overall width after conversion' }, value: '1.23 m' },
         { key: { zh: '改装后全高', en: 'Overall height after conversion' }, value: '1.2 m' },
         {
+          key: { zh: '改装方式', en: 'Conversion method' },
+          value: {
+            zh: '保留原发动机，无需切割或焊接',
+            en: 'Original engine retained, no cutting or welding required',
+          },
+        },
+        {
           key: { zh: '改装版本', en: 'Conversion packages' },
           value: {
             zh: '基础版：外观套件与灯光系统。运动版另含降低车身和运动排气。',
@@ -684,10 +691,70 @@ export const products: Product[] = [
       name: { zh: '大连海发船业有限公司', en: 'Dalian Haifa Shipbuilding Co., Ltd.' },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
-    updated_at: '2026-12-23T01:50:00Z',
+    updated_at: '2026-12-23T03:00:00Z',
+    status: 'published',
+  },
+  {
+    id: 'haifa-qw520',
+    slug: 'haifa-qw520',
+    category_id: 'boats',
+    subcategory_id: 'motorboat',
+    i18n: {
+      zh: {
+        title: '海发 · 擎威 QW520 水上超跑（汽车艇）',
+        description:
+          'QW520 是一款全长 5.2 米的敞篷汽车艇，采用超跑造型，搭载雅马哈 115 马力舷外机，配有智能制动与倒挡系统。\n\n手册列出 1 个驾驶位和 4 个乘客位，同时建议每次乘坐总人数不超过 3 人。用于景区体验项目时，请在询盘中注明运营水域和每航次计划人数，确认交付艇的核定载员。',
+      },
+      en: {
+        title: 'Haifa Qingwei QW520 Supercar-Style Motorboat',
+        description:
+          'The 5.2 m QW520 pairs an open, sports-car-style cockpit with a 115 hp Yamaha outboard. The controls include a braking and reverse system.\n\nThe brochure shows a driver’s seat and four passenger seats but recommends no more than three people on board in total. For a rental fleet, include the operating area and intended group size in your inquiry and ask for the rated capacity of the specific craft.',
+      },
+    },
+    media: ['/images/yachts/haifa-qw520-01.webp'],
+    parameters: {
+      boat_type: 'motorboat',
+      material: null,
+      length: 5.2,
+      power: null,
+      speed: null,
+      specs: [
+        {
+          key: { zh: '座位布局', en: 'Seating' },
+          value: { zh: '1 名驾驶员 + 4 名乘客', en: '1 driver + 4 passengers' },
+        },
+        {
+          key: { zh: '手册建议乘坐人数', en: 'Recommended occupancy' },
+          value: { zh: '总计不超过 3 人', en: 'Up to 3 people in total' },
+        },
+        {
+          key: { zh: '动力配置', en: 'Engine' },
+          value: { zh: '雅马哈 115 马力舷外机', en: 'Yamaha 115 hp outboard' },
+        },
+        {
+          key: { zh: '操控系统', en: 'Controls' },
+          value: { zh: '智能制动与倒挡', en: 'Intelligent braking and reverse' },
+        },
+        {
+          key: { zh: '手册所列质保期限', en: 'Warranty stated in the brochure' },
+          value: { zh: '6 个月 / 500 小时', en: '6 months / 500 hours' },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'haifa',
+      name: { zh: '大连海发船业有限公司', en: 'Dalian Haifa Shipbuilding Co., Ltd.' },
+      country: 'China',
+      verified: null,
+      products_count: 17,
+      supplierSlug: 'haifa',
+    },
+    updated_at: '2026-12-23T03:00:00Z',
     status: 'published',
   },
   {
@@ -699,12 +766,12 @@ export const products: Product[] = [
       zh: {
         title: '海发 · 擎威 QW620 水上行政跑车（汽车艇）',
         description:
-          '擎威 QW620 水上行政跑车是一款采用敞篷汽车造型的摩托艇。艇艏采用直瀑式格栅设计，风挡后方设有方向盘、仪表台和前排座椅，后排设有长座椅。手册列有可选电动棚。\n\n图集展示银绿双色、黄色和粉色汽车艇的水上实拍及驾驶舱细节。询盘时可注明喜欢的配色、是否需要电动棚及计划使用的水域，向供应商确认可选配置和艇体参数。',
+          'QW620 全长 6.2 米，设 1 个驾驶位和 4 个乘客位，可选电动顶棚。前排座椅和后排长座椅适合小团体接待和观光。\n\n标准版、进阶版和旗舰版分别配备 150、200 和 300 马力发动机。手册列出的最高航速不低于 40 节，最远航程不低于 100 公里。询盘时请注明计划载员和航线，确认所选版本在相应载荷下的航速与航程。',
       },
       en: {
         title: 'Haifa Qingwei QW620 Executive Jet Car',
         description:
-          'The Qingwei QW620 is a car-style motorboat with an open cockpit and a vertical grille at the bow. A windshield sits ahead of the steering wheel, instrument panel and front seats. A bench spans the rear of the cockpit. The brochure lists a powered canopy as an option.\n\nThe gallery shows silver and green, yellow and pink examples on the water, along with close-ups of the helm and seating. Specify your preferred finish, operating waters and canopy requirements when requesting dimensions and configuration details.',
+          'The 6.2 m QW620 seats a driver and four passengers. Front seats and a rear bench suit small-group tours and guest transfers. A powered canopy is available as an option.\n\nThe Standard, Advanced and Flagship versions offer 150, 200 and 300 hp respectively. The brochure lists a top speed of at least 40 knots and a maximum range of at least 100 km. Include the intended passenger load and route to request performance figures for your chosen engine.',
       },
     },
     media: [
@@ -730,10 +797,23 @@ export const products: Product[] = [
     parameters: {
       boat_type: 'motorboat',
       material: null,
-      length: null,
+      length: 6.2,
       power: null,
       speed: null,
       specs: [
+        {
+          key: { zh: '座位布局', en: 'Seating' },
+          value: { zh: '1 名驾驶员 + 4 名乘客', en: '1 driver + 4 passengers' },
+        },
+        {
+          key: { zh: '动力版本', en: 'Engine options' },
+          value: {
+            zh: '标准版 150 马力 / 进阶版 200 马力 / 旗舰版 300 马力',
+            en: 'Standard 150 hp / Advanced 200 hp / Flagship 300 hp',
+          },
+        },
+        { key: { zh: '最高航速', en: 'Top speed' }, value: '≥ 40 kn' },
+        { key: { zh: '最远航程', en: 'Maximum range' }, value: '≥ 100 km' },
         {
           key: { zh: '艇型设计', en: 'Body style' },
           value: { zh: '敞篷汽车艇', en: 'Open-top jet car' },
@@ -749,6 +829,17 @@ export const products: Product[] = [
           key: { zh: '遮阳配置', en: 'Canopy' },
           value: { zh: '电动棚（选配）', en: 'Optional powered canopy' },
         },
+        {
+          key: { zh: '其他选配', en: 'Other options' },
+          value: {
+            zh: '360° 全景影像、座椅配色、定制涂装',
+            en: '360° camera system, seat colours and custom paint',
+          },
+        },
+        {
+          key: { zh: '手册所列质保期限', en: 'Warranty stated in the brochure' },
+          value: { zh: '6 个月 / 500 小时', en: '6 months / 500 hours' },
+        },
       ],
     },
     certifications: [],
@@ -758,10 +849,143 @@ export const products: Product[] = [
       name: { zh: '大连海发船业有限公司', en: 'Dalian Haifa Shipbuilding Co., Ltd.' },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
-    updated_at: '2026-12-23T01:50:00Z',
+    updated_at: '2026-12-23T03:00:00Z',
+    status: 'published',
+  },
+  {
+    id: 'haifa-qw720',
+    slug: 'haifa-qw720',
+    category_id: 'boats',
+    subcategory_id: 'motorboat',
+    i18n: {
+      zh: {
+        title: '海发 · 擎威 QW720 水上大G 6×6（汽车艇）',
+        description:
+          'QW720 采用 6×6 越野车造型，全长 7.2 米，舱内和舱外各设 4 个座位，最多搭载 8 人。雅马哈 300 马力发动机搭配 100 升油箱，手册标注航速为 30 节。\n\n垂钓配置包括 4 个钓位、活鱼舱和渔具架，钓位可选升级至 6 个。询盘时可注明需要的钓位数、乘员人数和甲板布局。',
+      },
+      en: {
+        title: 'Haifa Qingwei QW720 6×6 SUV-Style Motorboat',
+        description:
+          'The QW720 is a 7.2 m motorboat with a 6×6 SUV profile. Four seats inside and four outside accommodate up to eight people. The brochure lists a 300 hp Yamaha engine, a 100 L fuel tank and a speed of 30 knots.\n\nThe fishing layout includes four rod stations, a livewell and tackle storage. A six-station upgrade is available. Specify the number of anglers, total group size and preferred deck layout when requesting a quote.',
+      },
+    },
+    media: ['/images/yachts/haifa-qw720-01.webp'],
+    parameters: {
+      boat_type: 'motorboat',
+      material: null,
+      length: 7.2,
+      power: null,
+      speed: 30,
+      specs: [
+        {
+          key: { zh: '载员', en: 'Capacity' },
+          value: {
+            zh: '最多 8 人（舱内 4 人、舱外 4 人）',
+            en: 'Up to 8 people (4 inside and 4 outside)',
+          },
+        },
+        {
+          key: { zh: '发动机', en: 'Engine' },
+          value: { zh: '雅马哈 300 马力', en: 'Yamaha 300 hp' },
+        },
+        { key: { zh: '油箱容量', en: 'Fuel tank' }, value: '100 L' },
+        {
+          key: { zh: '钓位', en: 'Fishing stations' },
+          value: { zh: '标配 4 位，可选 6 位', en: '4 standard, 6 optional' },
+        },
+        {
+          key: { zh: '影音设备', en: 'Entertainment' },
+          value: { zh: '1200 W 音响和灯光', en: '1,200 W audio system and lighting' },
+        },
+        {
+          key: { zh: '手册所列质保期限', en: 'Warranty stated in the brochure' },
+          value: { zh: '6 个月 / 500 小时', en: '6 months / 500 hours' },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'haifa',
+      name: { zh: '大连海发船业有限公司', en: 'Dalian Haifa Shipbuilding Co., Ltd.' },
+      country: 'China',
+      verified: null,
+      products_count: 17,
+      supplierSlug: 'haifa',
+    },
+    updated_at: '2026-12-23T03:00:00Z',
+    status: 'published',
+  },
+  {
+    id: 'haifa-qw1400',
+    slug: 'haifa-qw1400',
+    category_id: 'boats',
+    subcategory_id: 'motorboat',
+    i18n: {
+      zh: {
+        title: '海发 · 擎威 QW1400 水上擎天柱观光艇',
+        description:
+          'QW1400 是一款采用卡车造型的 14 米定制观光艇。客船版可载 28 至 32 人，采用柴油双发配置。游艇版可载 12 人，采用雅马哈四发配置。\n\n手册列出的最高航速为 30 至 40 节，具体取决于配置。询盘时请注明所需版本、计划载员、航线和靠泊条件，便于确认座位布局、动力方案和定制内饰。',
+      },
+      en: {
+        title: 'Haifa Qingwei QW1400 Truck-Style Sightseeing Boat',
+        description:
+          'The QW1400 is a custom 14 m sightseeing boat with a truck-style bow. The passenger version accommodates 28 to 32 people and uses twin diesel engines. The 12-person yacht version uses four Yamaha engines.\n\nThe brochure lists a top speed of 30 to 40 knots depending on configuration. Include the version, intended occupancy, route and berth constraints in your inquiry to confirm the seating plan, engine package and interior layout.',
+      },
+    },
+    media: ['/images/yachts/haifa-qw1400-01.webp', '/images/yachts/haifa-qw1400-02.webp'],
+    parameters: {
+      boat_type: 'motorboat',
+      material: null,
+      length: 14.0,
+      power: null,
+      speed: null,
+      specs: [
+        {
+          key: { zh: '客船版载员', en: 'Passenger version capacity' },
+          value: { zh: '28–32 人', en: '28–32 people' },
+        },
+        {
+          key: { zh: '客船版动力', en: 'Passenger version engines' },
+          value: { zh: '柴油双发 440 马力', en: 'Twin diesel, 440 hp' },
+        },
+        {
+          key: { zh: '游艇版载员', en: 'Yacht version capacity' },
+          value: { zh: '12 人', en: '12 people' },
+        },
+        {
+          key: { zh: '游艇版动力', en: 'Yacht version engines' },
+          value: { zh: '雅马哈四发 300 马力', en: 'Quad Yamaha, 300 hp' },
+        },
+        {
+          key: { zh: '最高航速', en: 'Top speed' },
+          value: { zh: '30–40 节，视配置而定', en: '30–40 knots, depending on configuration' },
+        },
+        { key: { zh: '油箱容量', en: 'Fuel tank' }, value: '2,000 L' },
+        {
+          key: { zh: '定制内容', en: 'Customisation' },
+          value: { zh: '标识、内饰与功能布局', en: 'Branding, interior and layout' },
+        },
+        {
+          key: { zh: '手册所列质保期限', en: 'Warranty stated in the brochure' },
+          value: { zh: '6 个月 / 500 小时', en: '6 months / 500 hours' },
+        },
+      ],
+    },
+    certifications: [],
+    compliance: {},
+    supplier: {
+      id: 'haifa',
+      name: { zh: '大连海发船业有限公司', en: 'Dalian Haifa Shipbuilding Co., Ltd.' },
+      country: 'China',
+      verified: null,
+      products_count: 17,
+      supplierSlug: 'haifa',
+    },
+    updated_at: '2026-12-23T03:00:00Z',
     status: 'published',
   },
   {
@@ -867,7 +1091,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -976,7 +1200,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1085,7 +1309,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1194,7 +1418,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1303,7 +1527,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1412,7 +1636,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1521,7 +1745,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1630,7 +1854,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1729,7 +1953,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1828,7 +2052,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -1927,7 +2151,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
@@ -2026,7 +2250,7 @@ export const products: Product[] = [
       },
       country: 'China',
       verified: null,
-      products_count: 14,
+      products_count: 17,
       supplierSlug: 'haifa',
     },
     updated_at: '2026-12-18T00:00:00Z',
