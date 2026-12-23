@@ -77,9 +77,9 @@ pnpm preview
 
 ## 数据与内容边界
 
-- 目录包含 4 个一级类目、13 个子类、17 个类目参数字段与 60 件产品：48 艘整船，以及配件/设备、涂装/养护、售前/售后服务各 4 件。
-- 运行时图片共 364 张 WebP，位于 `public/images/`。
-- 供应商档案共 8 个：`oceanwalker`、`haifa`、`gospel`、`poseidon` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商。
+- 目录包含 4 个一级类目、13 个子类、17 个类目参数字段与 41 件产品：29 艘整船，以及配件/设备、涂装/养护、售前/售后服务各 4 件。
+- 运行时图片共 241 张 WebP，位于 `public/images/`。
+- 供应商档案共 7 个：`oceanwalker`、`haifa`、`poseidon` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商。
 - 画册整船保持询价型：不显示价格、MOQ、交期、贸易术语或证书；`verified` 保持 `null`；未在画册中提供的参数保持空值，不以演示值补齐。
 - 知识中心内容位于 `content/knowledge/`，共 7 个中英双语主题；演示资讯与展会位于 `shared/data/editorial.ts`，均带 `demo: true` 与界面 Demo 标签。
 - 演示数据与业务逻辑位于 `shared/data/`、`shared/types/`、`shared/utils/`；Nuxt 页面与组件位于 `app/`。

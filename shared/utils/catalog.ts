@@ -7,7 +7,7 @@ import type {
 } from '../types/catalog.ts'
 
 // This rule applies to product displays only. Supplier profiles and inquiry routing stay intact.
-const hiddenProductSuppliers = new Set(['poseidon', 'haifa', 'gospel'])
+const hiddenProductSuppliers = new Set(['poseidon', 'haifa'])
 
 export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {
   return !hiddenProductSuppliers.has(product.supplier.supplierSlug)

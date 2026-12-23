@@ -58,10 +58,10 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   }
 })
 
-test('catalogue contains 60 unique products with valid taxonomy references', () => {
-  assert.equal(products.length, 60)
-  assert.equal(new Set(products.map((product) => product.id)).size, 60)
-  assert.equal(new Set(products.map((product) => product.slug)).size, 60)
+test('catalogue contains 41 unique products with valid taxonomy references', () => {
+  assert.equal(products.length, 41)
+  assert.equal(new Set(products.map((product) => product.id)).size, 41)
+  assert.equal(new Set(products.map((product) => product.slug)).size, 41)
   const categoryMap = new Map(categories.map((category) => [category.id, category]))
   const supplierSlugs = new Set(suppliers.map((supplier) => supplier.slug))
   const distribution: Record<string, number> = {}
@@ -87,7 +87,7 @@ test('catalogue contains 60 unique products with valid taxonomy references', () 
     distribution[product.category_id] = (distribution[product.category_id] ?? 0) + 1
   }
   assert.deepEqual(distribution, {
-    boats: 48,
+    boats: 29,
     equipment: 4,
     coatings: 4,
     services: 4,
@@ -138,25 +138,6 @@ const galleryCounts: Record<string, number> = {
   'haifa-dz1600-405': 3,
   'haifa-dz2100': 3,
   'haifa-dz2400': 3,
-  'gospel-easy-craft-625': 7,
-  'gospel-easy-craft-750': 6,
-  'gospel-easy-craft-900': 10,
-  'gospel-profisher-625': 7,
-  'gospel-profisher-750': 5,
-  'gospel-center-cabin-625': 8,
-  'gospel-center-cabin-750': 8,
-  'gospel-center-cabin-1100': 7,
-  'gospel-cuddy-cabin': 9,
-  'gospel-lifestyle-900': 12,
-  'gospel-lifestyle-1100': 10,
-  'gospel-catamaran-790': 5,
-  'gospel-catamaran-880': 4,
-  'gospel-landing-craft-790': 5,
-  'gospel-landing-craft-1000': 3,
-  'gospel-landing-craft-1100': 6,
-  'gospel-pontoon-580': 2,
-  'gospel-pontoon-700': 3,
-  'gospel-house-boat': 6,
   'poseidon-fishing': 5,
   'poseidon-pontoon': 4,
   'poseidon-house': 4,
@@ -170,9 +151,9 @@ const galleryCounts: Record<string, number> = {
   'poseidon-wind-om': 2,
 }
 
-test('all 48 boats remain quote-only and preserve missing source values', () => {
+test('all 29 boats remain quote-only and preserve missing source values', () => {
   const boats = products.filter((product) => product.category_id === 'boats')
-  assert.equal(boats.length, 48)
+  assert.equal(boats.length, 29)
   for (const product of boats) {
     assert.equal(product.trade, undefined, product.id)
     assert.deepEqual(product.certifications, [], product.id)
@@ -188,8 +169,6 @@ test('all 48 boats remain quote-only and preserve missing source values', () => 
   assert.equal(byId.get('ow-53')?.parameters.speed, null)
   assert.equal(byId.get('haifa-dz1600-45')?.parameters.power, null)
   assert.equal(byId.get('poseidon-customs')?.parameters.length, null)
-  assert.equal(byId.get('gospel-house-boat')?.parameters.length, null)
-  assert.equal(byId.get('gospel-house-boat')?.parameters.speed, null)
 })
 
 test('every boat gallery preserves the complete unique brochure image set', () => {
@@ -202,7 +181,7 @@ test('every boat gallery preserves the complete unique brochure image set', () =
   }
 })
 
-test('brochure source copy and Gospel/Poseidon facts remain traceable', () => {
+test('brochure source copy and Poseidon facts remain traceable', () => {
   const byId = new Map(products.map((product) => [product.id, product]))
   const s60 = byId.get('ow-s60')
   assert.ok(s60)
@@ -235,45 +214,32 @@ test('brochure source copy and Gospel/Poseidon facts remain traceable', () => {
     assert.ok(product.i18n.zh.description.includes('近海作业的全能先锋'), product.id)
   }
 
-  const gospel625 = byId.get('gospel-easy-craft-625')
-  assert.ok(gospel625)
-  assert.ok(gospel625.i18n.en.description.includes('multi-purpose aluminum fishing boat'))
-  assert.ok(gospel625.i18n.zh.description.includes('6.25 m'))
-
-  const centerCabin = byId.get('gospel-center-cabin-1100')
-  assert.ok(centerCabin)
-  assert.ok(
-    centerCabin.i18n.en.description.includes('hull length exceeds the printed overall length'),
-  )
-
   const customs = byId.get('poseidon-customs')
   assert.ok(customs)
   assert.ok(customs.i18n.zh.description.includes('不使用演示值'))
 
-  const gospelBoats = products.filter((entry) => entry.supplier.id === 'gospel')
   const poseidonBoats = products.filter((entry) => entry.supplier.id === 'poseidon')
-  assert.equal(gospelBoats.length, 19)
   assert.equal(poseidonBoats.length, 11)
-  assert.equal(gospelBoats[0]?.supplier.products_count, 19)
   assert.equal(poseidonBoats[0]?.supplier.products_count, 11)
-  for (const product of [...gospelBoats, ...poseidonBoats]) {
+  for (const product of poseidonBoats) {
     assert.equal(product.parameters.material, 'Aluminum', product.id)
     assert.equal(product.parameters.power, null, product.id)
     assert.equal(product.trade, undefined, product.id)
   }
-  assert.equal(byId.get('gospel-easy-craft-750')?.parameters.length, 7.7)
-  assert.equal(byId.get('gospel-catamaran-880')?.parameters.length, 8.8)
-  assert.equal(byId.get('gospel-center-cabin-1100')?.parameters.length, 11)
   assert.equal(byId.get('poseidon-border-patrol')?.parameters.speed, 60)
 })
 
+test('withdrawn Gospel products and supplier stay out of the published catalogue', () => {
+  assert.doesNotMatch(JSON.stringify([products, suppliers]), /gospel/i)
+})
+
 test('supplier directory keeps brochure brands factual and demo suppliers labelled', () => {
-  assert.equal(suppliers.length, 8)
-  assert.equal(new Set(suppliers.map((supplier) => supplier.slug)).size, 8)
-  assert.equal(new Set(suppliers.map((supplier) => supplier.sourceId)).size, 8)
+  assert.equal(suppliers.length, 7)
+  assert.equal(new Set(suppliers.map((supplier) => supplier.slug)).size, 7)
+  assert.equal(new Set(suppliers.map((supplier) => supplier.sourceId)).size, 7)
   const brochure = suppliers.filter((supplier) => supplier.source === 'brochure')
   const demo = suppliers.filter((supplier) => supplier.source === 'demo')
-  assert.equal(brochure.length, 4)
+  assert.equal(brochure.length, 3)
   assert.equal(demo.length, 4)
   for (const supplier of brochure) {
     assert.equal(supplier.verified, null, supplier.slug)

@@ -14,9 +14,10 @@ function listFiles(dir: string): string[] {
   })
 }
 
-test('all 364 runtime WebP assets are under public/images', () => {
+test('all 241 runtime WebP assets are under public/images', () => {
   const webpFiles = listFiles('public/images').filter((file) => file.endsWith('.webp'))
-  assert.equal(webpFiles.length, 364)
+  assert.ok(!webpFiles.some((file) => /gospel/i.test(file)))
+  assert.equal(webpFiles.length, 241)
 })
 
 test('every referenced product, category, supplier and editorial image exists under public', () => {

@@ -48,12 +48,12 @@ function makeProduct(overrides: Partial<Product> & Pick<Product, 'id'>): Product
 
 test('supplier attribution on products is controlled by supplier slug, independent of language and country', () => {
   const sample = makeProduct({ id: 'future-model' })
-  for (const supplierSlug of ['poseidon', 'haifa', 'gospel']) {
+  for (const supplierSlug of ['poseidon', 'haifa']) {
     assert.equal(showProductSupplier({ supplier: { ...sample.supplier, supplierSlug } }), false)
   }
   assert.equal(showProductSupplier(sample), true)
   for (const item of products) {
-    const hidden = ['poseidon', 'haifa', 'gospel'].includes(item.supplier.id)
+    const hidden = ['poseidon', 'haifa'].includes(item.supplier.id)
     assert.equal(showProductSupplier(item), !hidden, item.id)
   }
 })
