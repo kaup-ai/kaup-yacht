@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Product } from '#shared/types/catalog'
 import { categories } from '#shared/data/taxonomy'
-import { productPrimaryImage } from '#shared/utils/catalog'
+import { productPrimaryImage, showProductSupplier } from '#shared/utils/catalog'
 
 const props = defineProps<{ product: Product }>()
 const { t } = useI18n()
@@ -52,7 +52,7 @@ const tradeSummary = computed(() => {
       <NuxtLink class="card-title" :to="localePath('/products/' + product.slug)">
         {{ title }}
       </NuxtLink>
-      <div class="card-supplier">
+      <div v-if="showProductSupplier(product)" class="card-supplier">
         <span v-if="product.supplier.country">{{ product.supplier.country }} · </span>
         {{ tr(product.supplier.name) }}
       </div>

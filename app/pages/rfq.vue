@@ -3,7 +3,7 @@ import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
 import type { AttachmentMeta } from '#shared/types/catalog'
 import { createInquiry, validateRfqForm } from '#shared/utils/inquiries'
-import { productPrimaryImage } from '#shared/utils/catalog'
+import { productPrimaryImage, showProductSupplier } from '#shared/utils/catalog'
 import { useDemoSession } from '~/composables/useDemoSession'
 import { useMarketplace } from '~/composables/useMarketplace'
 
@@ -234,7 +234,7 @@ function submit() {
                 <div>
                   <div class="eyebrow">{{ selectedCategory ? tr(selectedCategory.name) : '' }}</div>
                   <h3>{{ tr({ zh: product.i18n.zh.title, en: product.i18n.en.title }) }}</h3>
-                  <p>{{ tr(product.supplier.name) }}</p>
+                  <p v-if="showProductSupplier(product)">{{ tr(product.supplier.name) }}</p>
                 </div>
               </div>
               <div v-else-if="!product" class="context">

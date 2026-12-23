@@ -9,7 +9,7 @@ import type {
   LocalizedText,
   ProductSpec,
 } from '#shared/types/catalog'
-import { productPrimaryImage, relatedProducts } from '#shared/utils/catalog'
+import { productPrimaryImage, relatedProducts, showProductSupplier } from '#shared/utils/catalog'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -314,7 +314,7 @@ function unitLabel(unit?: string) {
         </div>
 
         <aside>
-          <section class="panel supplier-card">
+          <section v-if="showProductSupplier(product)" class="panel supplier-card">
             <div class="supplier-mark">
               {{
                 String(product.supplier.name.en || product.supplier.name.zh || 'S')
@@ -349,6 +349,13 @@ function unitLabel(unit?: string) {
               {{ t('contactSupplier') }} →
             </NuxtLink>
           </section>
+          <NuxtLink
+            v-else
+            class="button full-width"
+            :to="{ path: localePath('/rfq'), query: { product: product.id } }"
+          >
+            {{ t('productRequestQuote') }} →
+          </NuxtLink>
           <section v-if="relatedGuides.length" class="panel" style="margin-top: 18px">
             <div class="eyebrow">KNOWLEDGE</div>
             <h3 style="margin-top: 8px">{{ t('categoryKnowledge') }}</h3>

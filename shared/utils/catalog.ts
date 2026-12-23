@@ -6,6 +6,13 @@ import type {
   ProductSort,
 } from '../types/catalog.ts'
 
+// This rule applies to product displays only. Supplier profiles and inquiry routing stay intact.
+const hiddenProductSuppliers = new Set(['poseidon', 'haifa', 'gospel'])
+
+export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {
+  return !hiddenProductSuppliers.has(product.supplier.supplierSlug)
+}
+
 export function buildProductSearchText(product: Product): string {
   return Object.values(product.i18n || {})
     .map((value) => String(value.title || '') + ' ' + String(value.description || ''))
