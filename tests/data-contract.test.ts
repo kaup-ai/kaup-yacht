@@ -58,10 +58,10 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   }
 })
 
-test('catalogue contains 44 unique products with valid taxonomy references', () => {
-  assert.equal(products.length, 44)
-  assert.equal(new Set(products.map((product) => product.id)).size, 44)
-  assert.equal(new Set(products.map((product) => product.slug)).size, 44)
+test('catalogue contains 41 unique products with valid taxonomy references', () => {
+  assert.equal(products.length, 41)
+  assert.equal(new Set(products.map((product) => product.id)).size, 41)
+  assert.equal(new Set(products.map((product) => product.slug)).size, 41)
   const categoryMap = new Map(categories.map((category) => [category.id, category]))
   const supplierSlugs = new Set(suppliers.map((supplier) => supplier.slug))
   const distribution: Record<string, number> = {}
@@ -87,7 +87,7 @@ test('catalogue contains 44 unique products with valid taxonomy references', () 
     distribution[product.category_id] = (distribution[product.category_id] ?? 0) + 1
   }
   assert.deepEqual(distribution, {
-    boats: 32,
+    boats: 29,
     equipment: 4,
     coatings: 4,
     services: 4,
@@ -125,10 +125,7 @@ const galleryCounts: Record<string, number> = {
   'ow-x62': 16,
   'ow-53': 16,
   'haifa-qw320': 6,
-  'haifa-qw520': 1,
   'haifa-qw620': 18,
-  'haifa-qw720': 1,
-  'haifa-qw1400': 2,
   'haifa-w230': 3,
   'haifa-w300': 3,
   'haifa-w340a': 3,
@@ -154,9 +151,9 @@ const galleryCounts: Record<string, number> = {
   'poseidon-wind-om': 2,
 }
 
-test('all 32 boats remain quote-only and preserve missing source values', () => {
+test('all 29 boats remain quote-only and preserve missing source values', () => {
   const boats = products.filter((product) => product.category_id === 'boats')
-  assert.equal(boats.length, 32)
+  assert.equal(boats.length, 29)
   for (const product of boats) {
     assert.equal(product.trade, undefined, product.id)
     assert.deepEqual(product.certifications, [], product.id)
@@ -325,16 +322,17 @@ test('Oceanwalker S90 matches the brochure specifications and gallery', () => {
   )
 })
 
+test('paused Qingwei models stay out of listings and supplier descriptions', () => {
+  assert.doesNotMatch(JSON.stringify([products, suppliers]), /qw(?:520|720|1400)\b/i)
+})
+
 test('Haifa motorboats remain quote-only, with separate galleries and model-specific data', () => {
   const haifa = products.filter((p) => p.supplier.id === 'haifa')
-  assert.equal(haifa.length, 17)
+  assert.equal(haifa.length, 14)
   assert.ok(haifa.every((p) => p.supplier.products_count === haifa.length))
   for (const [model, length, speed] of [
     ['qw320', 3.2, 55],
-    ['qw520', 5.2, null],
     ['qw620', 6.2, null],
-    ['qw720', 7.2, 30],
-    ['qw1400', 14, null],
   ] as const) {
     const item = haifa.find((p) => p.id === 'haifa-' + model)
     assert.ok(item)
