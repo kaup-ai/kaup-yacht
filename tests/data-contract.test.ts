@@ -58,10 +58,10 @@ test('taxonomy contains four bilingual categories with thirteen subcategories an
   }
 })
 
-test('catalogue contains 58 unique products with valid taxonomy references', () => {
-  assert.equal(products.length, 58)
-  assert.equal(new Set(products.map((product) => product.id)).size, 58)
-  assert.equal(new Set(products.map((product) => product.slug)).size, 58)
+test('catalogue contains 60 unique products with valid taxonomy references', () => {
+  assert.equal(products.length, 60)
+  assert.equal(new Set(products.map((product) => product.id)).size, 60)
+  assert.equal(new Set(products.map((product) => product.slug)).size, 60)
   const categoryMap = new Map(categories.map((category) => [category.id, category]))
   const supplierSlugs = new Set(suppliers.map((supplier) => supplier.slug))
   const distribution: Record<string, number> = {}
@@ -87,7 +87,7 @@ test('catalogue contains 58 unique products with valid taxonomy references', () 
     distribution[product.category_id] = (distribution[product.category_id] ?? 0) + 1
   }
   assert.deepEqual(distribution, {
-    boats: 46,
+    boats: 48,
     equipment: 4,
     coatings: 4,
     services: 4,
@@ -124,6 +124,8 @@ const galleryCounts: Record<string, number> = {
   'ow-s90': 35,
   'ow-x62': 16,
   'ow-53': 16,
+  'haifa-qw320': 6,
+  'haifa-qw620': 18,
   'haifa-w230': 3,
   'haifa-w300': 3,
   'haifa-w340a': 3,
@@ -168,9 +170,9 @@ const galleryCounts: Record<string, number> = {
   'poseidon-wind-om': 2,
 }
 
-test('all 46 boats remain quote-only and preserve missing source values', () => {
+test('all 48 boats remain quote-only and preserve missing source values', () => {
   const boats = products.filter((product) => product.category_id === 'boats')
-  assert.equal(boats.length, 46)
+  assert.equal(boats.length, 48)
   for (const product of boats) {
     assert.equal(product.trade, undefined, product.id)
     assert.deepEqual(product.certifications, [], product.id)
@@ -224,7 +226,11 @@ test('brochure source copy and Gospel/Poseidon facts remain traceable', () => {
   assert.ok(ow53.i18n.zh.description.includes('尽兴而归'))
   assert.ok(ow53.i18n.zh.description.includes('单台功率 440 马力'))
 
-  for (const product of products.filter((entry) => entry.supplier.id === 'haifa')) {
+  const fishingBoats = products.filter(
+    (entry) => entry.supplier.id === 'haifa' && entry.subcategory_id === 'fishing',
+  )
+  assert.equal(fishingBoats.length, 12)
+  for (const product of fishingBoats) {
     assert.ok(product.i18n.en.description.includes('All-Round Pioneer'), product.id)
     assert.ok(product.i18n.zh.description.includes('近海作业的全能先锋'), product.id)
   }
@@ -348,4 +354,23 @@ test('Oceanwalker S90 matches the brochure specifications and gallery', () => {
       (_, i) => '/images/yachts/ow-s90-' + String(i + 1).padStart(2, '0') + '.webp',
     ),
   )
+})
+
+test('Haifa motorboats remain quote-only, with separate galleries and model-specific data', () => {
+  const haifa = products.filter((p) => p.supplier.id === 'haifa')
+  assert.equal(haifa.length, 14)
+  assert.ok(haifa.every((p) => p.supplier.products_count === haifa.length))
+  for (const model of ['qw320', 'qw620']) {
+    const item = haifa.find((p) => p.id === 'haifa-' + model)
+    assert.ok(item)
+    assert.equal(item.subcategory_id, 'motorboat')
+    assert.equal(item.parameters.boat_type, 'motorboat')
+    assert.equal(item.trade, undefined)
+    assert.doesNotMatch(JSON.stringify(item), /[$¥￥€]|万元|元\/|售价|折扣|\b(?:RMB|CNY|USD)\b/i)
+    assert.ok(item.media.every((src) => src.startsWith('/images/yachts/haifa-' + model + '-')))
+    assert.equal(item.parameters.length, model === 'qw320' ? 3.2 : null)
+    assert.equal(item.parameters.speed, model === 'qw320' ? 55 : null)
+    assert.equal(item.parameters.power, null)
+    assert.equal(item.parameters.material, null)
+  }
 })

@@ -33,8 +33,8 @@ export const suppliers: Supplier[] = [
     country: 'China',
     city: 'Dalian',
     description: t(
-      '画册收录海发 FRP 渔船系列 12 个配置，包含“近海作业的全能先锋”定位与各配置的尺寸、动力、航速和承载信息；未列参数保持未提供。',
-      'The Haifa brochure covers 12 FRP fishing-vessel configurations with the All-Round Pioneer positioning plus published dimensions, propulsion, speed and capacity; unlisted parameters remain not provided.',
+      '海发产品包括 12 款玻璃钢渔船配置，以及擎威 QW320 水上重机和 QW620 水上行政跑车两款摩托艇。',
+      'The Haifa range includes 12 FRP fishing boat configurations, the Qingwei QW320 motorcycle-style personal watercraft and the QW620 executive jet car.',
     ),
     businessType: null,
     primaryCategories: ['boats'],
