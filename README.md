@@ -65,7 +65,7 @@ pnpm preview
 | `/`、`/zh`                                                       | 首页：搜索、类目、精选产品、应用场景、供应商、知识、演示资讯/展会与 RFQ | `index, follow`   |
 | `/categories/[category]`                                         | 4 个类目落地页（`boats`、`equipment`、`coatings`、`services`）          | `index, follow`   |
 | `/products`                                                      | 产品目录：URL 同步筛选、排序、分页                                      | `noindex, follow` |
-| `/products/[slug]`                                               | 产品详情：画廊、参数、合规、认证弹层、供应商、相关产品与询盘入口        | `noindex, follow` |
+| `/products/[slug]`                                               | 产品详情：画廊、参数、合规、认证弹层、相关指南、相关产品与询盘入口      | `noindex, follow` |
 | `/suppliers`、`/suppliers/[slug]`                                | 8 个供应商的目录与能力档案                                              | `noindex, follow` |
 | `/knowledge`、`/knowledge/[slug]`                                | 7 个双语知识/技术主题（Nuxt Content）                                   | `index, follow`   |
 | `/news`、`/news/[slug]`                                          | 4 条演示资讯                                                            | `noindex, follow` |

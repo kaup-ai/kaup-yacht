@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { countryKey } from '~/utils/accountOptions'
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
-import { suppliers } from '#shared/data/suppliers'
 import { knowledgeTopics } from '#shared/data/knowledge'
 import type {
   Certification,
@@ -10,7 +8,7 @@ import type {
   LocalizedText,
   ProductSpec,
 } from '#shared/types/catalog'
-import { productPrimaryImage, relatedProducts, showProductSupplier } from '#shared/utils/catalog'
+import { productPrimaryImage, relatedProducts } from '#shared/utils/catalog'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -42,16 +40,6 @@ const relatedGuides = computed(() =>
         .filter((topic) => topic.categorySlug === product.value?.category_id)
         .slice(0, 3)
     : [],
-)
-const supplier = computed(() =>
-  suppliers.find((entry) => entry.slug === product.value?.supplier.supplierSlug),
-)
-const supplierProductCount = computed(() =>
-  product.value
-    ? products.filter(
-        (entry) => entry.supplier.supplierSlug === product.value?.supplier.supplierSlug,
-      ).length
-    : 0,
 )
 const specs = computed<ProductSpec[]>(() => product.value?.parameters.specs || [])
 const hasPrice = computed(() => {
@@ -309,50 +297,7 @@ function unitLabel(unit?: string) {
         </div>
 
         <aside>
-          <section class="panel supplier-card">
-            <div class="supplier-mark">
-              {{
-                String(product.supplier.name.en || product.supplier.name.zh || 'S')
-                  .charAt(0)
-                  .toUpperCase()
-              }}
-            </div>
-            <div class="eyebrow">{{ t('supplierInfo') }}</div>
-            <h3 style="margin-top: 10px">{{ tr(product.supplier.name) }}</h3>
-            <div class="ia-badge-row">
-              <span v-if="product.supplier.verified !== null" class="badge">{{
-                product.supplier.verified ? t('verified') : t('unverified')
-              }}</span>
-              <DemoBadge v-if="supplier?.demo" :label="t('supplierDemoProfile')" />
-              <DemoBadge v-else :label="t('supplierBrochureSource')" tone="brochure" />
-            </div>
-            <p style="margin-top: 18px">
-              <template v-if="showProductSupplier(product)">
-                {{
-                  product.supplier.country
-                    ? t(countryKey(product.supplier.country))
-                    : t('brochureSource')
-                }}
-                <br />
-              </template>
-              {{ t('activeProducts') }} · {{ supplierProductCount }}
-            </p>
-            <NuxtLink
-              v-if="supplier"
-              class="button secondary full-width"
-              :to="localePath('/suppliers/' + supplier.slug)"
-            >
-              {{ t('viewDetails') }} →
-            </NuxtLink>
-            <NuxtLink
-              class="button full-width"
-              style="margin-top: 10px"
-              :to="{ path: localePath('/rfq'), query: { product: product.id } }"
-            >
-              {{ t('contactSupplier') }} →
-            </NuxtLink>
-          </section>
-          <section v-if="relatedGuides.length" class="panel" style="margin-top: 18px">
+          <section v-if="relatedGuides.length" class="panel">
             <div class="eyebrow">KNOWLEDGE</div>
             <h3 style="margin-top: 8px">{{ t('categoryKnowledge') }}</h3>
             <div>

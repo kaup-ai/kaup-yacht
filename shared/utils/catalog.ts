@@ -6,7 +6,7 @@ import type {
   ProductSort,
 } from '../types/catalog.ts'
 
-// Controls the RFQ supplier name and detail sidebar country only. Product cards omit attribution for all suppliers.
+// Controls the RFQ supplier name only. Product cards and detail pages omit supplier attribution.
 const hiddenProductSuppliers = new Set(['poseidon', 'haifa'])
 
 export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {
