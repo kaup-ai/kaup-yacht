@@ -66,7 +66,6 @@ pnpm preview
 | `/categories/[category]`                                         | 4 个类目落地页（`boats`、`equipment`、`coatings`、`services`）          | `index, follow`   |
 | `/products`                                                      | 产品目录：URL 同步筛选、排序、分页                                      | `noindex, follow` |
 | `/products/[slug]`                                               | 产品详情：画廊、参数、合规、认证弹层、相关指南、相关产品与询盘入口      | `noindex, follow` |
-| `/suppliers`、`/suppliers/[slug]`                                | 8 个供应商的目录与能力档案                                              | `noindex, follow` |
 | `/knowledge`、`/knowledge/[slug]`                                | 7 个双语知识/技术主题（Nuxt Content）                                   | `index, follow`   |
 | `/news`、`/news/[slug]`                                          | 4 条演示资讯                                                            | `noindex, follow` |
 | `/exhibitions`、`/exhibitions/[slug]`                            | 4 个演示展会                                                            | `noindex, follow` |
@@ -79,7 +78,7 @@ pnpm preview
 
 - 目录包含 4 个一级类目、16 个子类、17 个类目参数字段与 55 件产品：43 艘整船，以及配件/设备、涂装/养护、售前/售后服务各 4 件。
 - 运行时图片共 274 张 WebP，位于 `public/images/`。
-- 供应商档案共 9 个：`oceanwalker`、`haifa`、`poseidon`、`grandsea`、`xigang` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商。
+- 供应商基础数据保留 9 个：`oceanwalker`、`haifa`、`poseidon`、`grandsea`、`xigang` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商；公开网站不展示供应商目录或档案页。
 - 画册整船保持询价型：不显示价格、MOQ、交期、贸易术语或证书；`verified` 保持 `null`；未在画册中提供的参数保持空值，不以演示值补齐。
 - 知识中心内容位于 `content/knowledge/`，共 7 个中英双语主题；演示资讯与展会位于 `shared/data/editorial.ts`，均带 `demo: true` 与界面 Demo 标签。
 - 演示数据与业务逻辑位于 `shared/data/`、`shared/types/`、`shared/utils/`；Nuxt 页面与组件位于 `app/`。

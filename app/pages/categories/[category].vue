@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
-import { suppliers } from '#shared/data/suppliers'
 import { knowledgeTopics } from '#shared/data/knowledge'
 import { DEFAULT_SITE_URL, absoluteUrl } from '#shared/utils/seo'
 
@@ -20,9 +19,6 @@ const categoryProducts = computed(() =>
   products.filter((product) => product.category_id === current.value.id),
 )
 const featuredProducts = computed(() => categoryProducts.value.slice(0, 6))
-const relatedSuppliers = computed(() =>
-  suppliers.filter((supplier) => supplier.primaryCategories.includes(current.value.id)),
-)
 const relatedTopics = computed(() =>
   knowledgeTopics.filter((topic) => topic.categorySlug === current.value.id),
 )
@@ -169,10 +165,6 @@ function fieldSummary(field: (typeof current.value.fields)[number]) {
                 <td>{{ categoryProducts.length }}</td>
               </tr>
               <tr>
-                <th scope="row">{{ t('siteNavSuppliers') }}</th>
-                <td>{{ relatedSuppliers.length }}</td>
-              </tr>
-              <tr>
                 <th scope="row">{{ t('siteNavKnowledge') }}</th>
                 <td>{{ relatedTopics.length }}</td>
               </tr>
@@ -214,25 +206,6 @@ function fieldSummary(field: (typeof current.value.fields)[number]) {
       </SectionHead>
       <div class="product-grid">
         <ProductCard v-for="product in featuredProducts" :key="product.id" :product="product" />
-      </div>
-    </section>
-
-    <section v-if="relatedSuppliers.length" class="section container">
-      <SectionHead
-        eyebrow="SUPPLIERS"
-        :title="t('categorySuppliers')"
-        :description="t('homeSuppliersDesc')"
-      >
-        <NuxtLink class="text-link" :to="localePath('/suppliers')">
-          {{ t('viewAllSuppliers') }} →
-        </NuxtLink>
-      </SectionHead>
-      <div class="ia-grid ia-grid-4">
-        <SupplierCard
-          v-for="supplier in relatedSuppliers"
-          :key="supplier.slug"
-          :supplier="supplier"
-        />
       </div>
     </section>
 

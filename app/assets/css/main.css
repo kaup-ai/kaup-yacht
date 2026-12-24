@@ -907,27 +907,6 @@ footer {
   margin-bottom: 17px;
   font-size: 13px;
 }
-.supplier-card .supplier-mark {
-  width: 52px;
-  height: 52px;
-  background: #e5eff0;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  color: var(--ocean);
-  border-radius: 5px;
-  margin-bottom: 17px;
-}
-.supplier-card p {
-  font-size: 13px;
-  color: var(--muted);
-}
-.supplier-card h3 {
-  font-size: 19px;
-}
-.supplier-card .button {
-  margin-top: 15px;
-}
 .form-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -2748,7 +2727,7 @@ body[data-page='supplier-auth'] .page-intro {
 }
 .ia-fact-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--line);
 }
@@ -2975,17 +2954,6 @@ body[data-page='supplier-auth'] .page-intro {
   flex-wrap: wrap;
   gap: 7px;
   align-items: center;
-}
-.ia-supplier-mark {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 8px;
-  background: #e5f0f2;
-  color: #135c67;
-  font-weight: 800;
-  font-size: 20px;
 }
 .product-card .card-title {
   display: block;

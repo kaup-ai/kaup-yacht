@@ -29,7 +29,6 @@ const localePath = useLocalePath()
       <div>
         <h4>{{ t('footerResources') }}</h4>
         <NuxtLink :to="localePath('/products')">{{ t('siteNavProducts') }}</NuxtLink>
-        <NuxtLink :to="localePath('/suppliers')">{{ t('siteNavSuppliers') }}</NuxtLink>
         <NuxtLink :to="localePath('/knowledge')">{{ t('siteNavKnowledge') }}</NuxtLink>
         <NuxtLink :to="localePath('/news')">{{ t('siteNavNews') }}</NuxtLink>
         <NuxtLink :to="localePath('/exhibitions')">{{ t('siteNavExhibitions') }}</NuxtLink>

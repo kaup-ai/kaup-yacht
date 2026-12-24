@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { categories } from '#shared/data/taxonomy'
 import { products } from '#shared/data/products'
-import { suppliers } from '#shared/data/suppliers'
 import { knowledgeTopics } from '#shared/data/knowledge'
 import { applications, exhibitions, news } from '#shared/data/editorial'
 import { DEFAULT_SITE_URL, absoluteUrl } from '#shared/utils/seo'
@@ -22,9 +21,6 @@ const featuredProducts = computed(() =>
   featuredIds
     .map((id) => products.find((product) => product.id === id))
     .filter((product): product is NonNullable<typeof product> => Boolean(product)),
-)
-const featuredSuppliers = computed(() =>
-  suppliers.filter((supplier) => supplier.source === 'brochure').slice(0, 4),
 )
 const featuredTopics = computed(() => knowledgeTopics.slice(0, 3))
 
@@ -112,10 +108,6 @@ useYachtSeo({
           <div class="ia-fact">
             <strong>{{ categories.length }}</strong>
             <span>{{ t('homeFactsCategories') }}</span>
-          </div>
-          <div class="ia-fact">
-            <strong>{{ suppliers.length }}</strong>
-            <span>{{ t('homeFactsSuppliers') }}</span>
           </div>
           <div class="ia-fact">
             <strong>{{ knowledgeTopics.length }}</strong>
@@ -235,26 +227,7 @@ useYachtSeo({
 
     <section class="section container">
       <SectionHead
-        eyebrow="04 / SUPPLIERS"
-        :title="t('homeSuppliersTitle')"
-        :description="t('homeSuppliersDesc')"
-      >
-        <NuxtLink class="text-link" :to="localePath('/suppliers')">
-          {{ t('viewAllSuppliers') }} →
-        </NuxtLink>
-      </SectionHead>
-      <div class="ia-grid ia-grid-4">
-        <SupplierCard
-          v-for="supplier in featuredSuppliers"
-          :key="supplier.slug"
-          :supplier="supplier"
-        />
-      </div>
-    </section>
-
-    <section class="section container">
-      <SectionHead
-        eyebrow="05 / KNOWLEDGE"
+        eyebrow="04 / KNOWLEDGE"
         :title="t('homeKnowledgeTitle')"
         :description="t('homeKnowledgeDesc')"
       >
@@ -270,7 +243,7 @@ useYachtSeo({
     <section class="section ia-section-muted">
       <div class="container">
         <SectionHead
-          eyebrow="06 / EDITORIAL"
+          eyebrow="05 / EDITORIAL"
           :title="t('homeNewsTitle')"
           :description="t('homeNewsDesc')"
         >
@@ -284,7 +257,7 @@ useYachtSeo({
 
     <section class="section container">
       <SectionHead
-        eyebrow="07 / EXHIBITIONS"
+        eyebrow="06 / EXHIBITIONS"
         :title="t('homeExhibitionsTitle')"
         :description="t('homeExhibitionsDesc')"
       >

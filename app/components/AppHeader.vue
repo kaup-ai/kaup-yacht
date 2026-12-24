@@ -123,9 +123,6 @@ watch(
         <NuxtLink :to="localePath('/products')" :class="{ active: isActive('/products') }">
           {{ t('siteNavProducts') }}
         </NuxtLink>
-        <NuxtLink :to="localePath('/suppliers')" :class="{ active: isActive('/suppliers') }">
-          {{ t('siteNavSuppliers') }}
-        </NuxtLink>
         <NuxtLink :to="localePath('/knowledge')" :class="{ active: isActive('/knowledge') }">
           {{ t('siteNavKnowledge') }}
         </NuxtLink>

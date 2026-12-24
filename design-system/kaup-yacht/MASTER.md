@@ -42,8 +42,7 @@ Legacy aliases (`--navy`, `--ink`, `--muted`, `--ocean`, `--orange`, `--bg`, `--
 
 - `AppHeader`: utility bar with global tagline and locale switcher; brand, global search and role-aware primary action; wrapping primary navigation with category menu and account menu.
 - `AppFooter`: brand statement, demo boundary notice, category/resource/support link groups and copyright.
-- `ProductCard`: image, category label, certifications, bilingual title, supplier, price/quote status, MOQ summary and RFQ link.
-- `SupplierCard`: image, source/demo badge, verification/demo state, description, primary categories and profile link.
+- `ProductCard`: image, boat type, bilingual title, dimensions or material, detail link and RFQ action.
 - `CategoryCard`: numbered category card with category image, name, description and link to category landing page.
 - `KnowledgeCard`: order, category, localized title/description and guide link.
 - `EditorialGrid`: demo editorial/exhibition cards with date, optional location, image, Demo badge and detail link.
@@ -62,6 +61,5 @@ Legacy aliases (`--navy`, `--ink`, `--muted`, `--ocean`, `--orange`, `--bg`, `--
 ## Truthfulness and content labels
 
 - Brochure-sourced boats display quote-only commercial terms and missing facts as not provided; no demo prices, MOQ, lead time or certification are invented.
-- Brochure supplier profiles use the "Brochure source / Pending manufacturer confirmation" labels and never display a verified badge.
-- Demo suppliers, demo products, demo news and demo exhibitions display explicit Demo labels.
+- Demo products, demo news and demo exhibitions display explicit Demo labels.
 - The MSDS link is a sample placeholder (`/files/msds-sample.txt`), not a real safety document.
