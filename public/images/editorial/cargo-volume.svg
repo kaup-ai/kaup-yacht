@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+  <title>Cargo volume and mass</title>
+  <desc>Concept drawing of a working vessel with a cutaway of the hold. Cubic metres measure volume and tonnes measure mass.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#0A5362"/><stop offset="1" stop-color="#092636"/>
+    </linearGradient>
+    <linearGradient id="steel" x1=".05" y1=".5" x2=".95" y2=".3">
+      <stop stop-color="#b4d7d4"/><stop offset=".65" stop-color="#f3f1dc"/><stop offset="1" stop-color="#98c5c7"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#158494"/><stop offset="1" stop-color="#072436"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H48" stroke="#8dd4cf" stroke-width="1.5" opacity=".3"/>
+    </pattern>
+    <pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M-4 14 14-4M0 28 28 0M14 22 22 14" stroke="#ffda9c" stroke-width="2"/>
+    </pattern>
+    <pattern id="wake" width="166" height="50" patternUnits="userSpaceOnUse">
+      <path d="M-8 6h72m28 0h80M42 33h86M0 33h18m123 0h25" stroke="#7dd1d6" stroke-width="3" opacity=".5"/>
+    </pattern>
+    <pattern id="rail" width="26" height="30" patternUnits="userSpaceOnUse">
+      <path d="M2 0v30" stroke="#b7d9d5" stroke-width="3"/>
+    </pattern>
+    <pattern id="windows" width="24" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0h15v18H0z" fill="#0f4756"/>
+    </pattern>
+  </defs>
+  <path fill="url(#paper)" d="M0 0h1200v720H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v720H0z"/>
+  <g stroke="#79c3bd" opacity=".28" stroke-width="1.5">
+    <circle cx="642" cy="394" r="325"/><circle cx="642" cy="394" r="310" stroke-dasharray="2 14" stroke-width="14"/>
+    <path d="M642 0v720M0 394h1200M176 110h848M176 552h848" stroke-dasharray="11 12"/>
+  </g>
+  <path fill="url(#sea)" d="M0 477q130 20 296 6t252-3 232-5 210 6 210-1v240H0z"/>
+  <path fill="url(#wake)" opacity=".65" d="M0 483h1200v237H0z"/>
+  <g stroke="#c6ece1" stroke-width="4" stroke-linejoin="round">
+    <path d="M249 392V218m-49 36h91m-81-19h50m-60 86 49-71 40 61m5-14v-41l28 49m-131 24v-34"/>
+    <circle cx="249" cy="213" r="6" fill="#FF9756" stroke="none"/>
+    <path d="M154 384v-19h224v25m399-8v-27h190m-48 0v-72l14 69m-34-55h36m-30 17h28"/>
+    <path fill="url(#rail)" d="M159 366h220v25H159zM790 355h190v31H790z"/>
+  </g>
+  <path fill="#9ec7c9" d="M196 390v-55h23v-30h102v30h45v55z"/>
+  <path fill="#e2eddf" d="M215 390v-56h111v56zM194 313l-10-29h159l-8 29z"/>
+  <path fill="#eb7b39" d="M177 280h174v8H177z"/>
+  <path fill="url(#windows)" d="M199 292h133v14H199zM220 345h99v11h-99zM220 366h99v11h-99z"/>
+  <path fill="#104459" stroke="#b0d8d3" stroke-width="4" d="M164 388v-44h29v44m157 0v-62h31v62"/>
+  <path fill="#e27a39" d="M350 319h31v17h-31z"/>
+  <path fill="url(#steel)" d="M145 383h661l40-35h215l-89 117-9 27H246l-91-61z"/>
+  <path fill="#105364" d="M148 394h653l47-37h199l-40 49-823 15-31-9z"/>
+  <path fill="#ef7434" d="M162 431h824l-21 44H226z"/>
+  <path fill="#0d3548" d="m180 446 804-5-23 55H249z"/>
+  <g stroke="#d3efdf" stroke-width="3">
+    <path d="M378 371h420l-41 102H421z" fill="#572e24"/>
+    <path d="m397 394 43-8 40 9 44-10 44 8 63-11 67 7 43-6 37 5-29 74H430z" fill="#eb7836" stroke="none"/>
+    <path d="m397 394 43-8 40 9 44-10 44 8 63-11 67 7 43-6 37 5-29 74H430z" fill="url(#hatch)" stroke="none"/>
+    <path d="M488 370v101m100-101v101m104-101v101" opacity=".8"/>
+    <path d="M377 360v-39m421 39v-39m-415 12h410m-399-7-12 7 12 7m388-14 12 7-12 7"/>
+  </g>
+  <g stroke-width="3" stroke="#fceacb">
+    <circle cx="935" cy="382" r="8"/><circle cx="965" cy="382" r="8"/>
+    <path d="M236 430h116" stroke-dasharray="12 10" stroke-width="7"/>
+    <path d="M456 180h80l29 16v34m193 27h52l22 17v56" stroke-dasharray="5 5" opacity=".5"/>
+  </g>
+  <g fill="#f5f7e5" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" font-size="86">
+    <text x="493" y="279">m³</text>
+    <text x="614" y="278" font-size="73" fill="#80d8d7">≠</text>
+    <text x="715" y="279" fill="#ff9d60">t</text>
+  </g>
+  <path stroke="#e1f7ed" stroke-width="5" d="M37 479h107l35 9 48-11 64 9 103-5 186 6 101-4 91 5 114-10 75 6 53-14 57 13 62-5h47"/>
+  <path stroke="#92d0cb" stroke-width="4" d="M136 494h205m435 1h152m29 0h105m-824 11h156m204 5h150m79-9h78" opacity=".7"/>
+</svg>

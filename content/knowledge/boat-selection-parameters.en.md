@@ -1,28 +1,43 @@
 ---
-title: 'How to read boat selection parameters'
-description: 'Understand how length, beam, draft, hull material, propulsion and speed relate, and how to verify missing brochure values.'
+title: 'Two W420E quotes, one length. What changes?'
+description: 'Both W420E variants list 12.86 m and 16 kW. Compare draft, displacement and waterline length before asking the yard to price the same scope.'
 language: en
 translationKey: boat-selection-parameters
 order: 1
 categorySlug: boats
 ---
 
-## Start with the operating brief
+## Give each quote a full model name
 
-Boat selection starts with the mission, not the model name. Define the operating waters, typical passenger or cargo load, cruising profile, berthing conditions and maintenance resources before comparing brochure entries.
+Two quotations arrive labelled “Haifa W420E, diesel, 16 kW.” A spreadsheet keyed by model and power would merge them. The yard lists a sterndrive and an outboard under that name. Once the rows merge, there is no reliable way to assign an installation drawing or a spare parts list to the right quote.
 
-## Read physical dimensions carefully
+Keep one column per drive arrangement. These values come from the two Dalian Haifa brochure entries in the catalogue.
 
-Length, beam and draft determine layout, berthing and access. Check whether a brochure states overall length, hull length or waterline length; these are not interchangeable. If the source does not explain a value, record it as requiring confirmation instead of estimating it.
+| Brochure field   | Diesel sterndrive | Diesel outboard |
+| ---------------- | ----------------- | --------------- |
+| Overall length   | 12.86 m           | 12.86 m         |
+| Waterline length | 11.25 m           | 11.31 m         |
+| Beam             | 3.27 m            | 3.27 m          |
+| Draft            | 0.40 m            | 0.45 m          |
+| Displacement     | 7.4 t             | 8.6 t           |
+| Engine power     | 16 kW             | 16 kW           |
 
-## Separate propulsion, power and speed
+Check the source entries for the [W420E sterndrive](/products/haifa-w420e-io) and the [W420E outboard](/products/haifa-w420e-ob).
 
-Confirm the propulsion type, number of engines, fuel type, rated power and expected speed as separate facts. A brochure may list an engine power range without stating fuel type, or list a design speed that needs manufacturer clarification. Missing propulsion or speed data should remain blank until confirmed.
+## What does five centimetres tell you?
 
-## Compare configuration differences
+Draft differs by 0.05 m and displacement by 1.2 t. The figures alone do not establish a common loading condition. They give no basis for adding 1.2 t to a payload estimate or attributing the difference to the drive alone.
 
-Two entries under the same series can differ in hull length, power, speed or layout. Compare each configuration as its own product record and note the exact source page. Do not merge specifications from different variants.
+If berth space limits the project, attach the berth plan to the inquiry. Ask the yard to mark the measurement points, loading condition and drive position on each drawing. Have the technical team check the occupied envelope against the berth plan before approving a variant.
 
-## Prepare a verifiable RFQ
+## Give both yards the same operating profile
 
-List the required dimensions, operating profile, destination market and open questions in the RFQ. Ask the manufacturer to confirm missing values and provide the controlled specification sheet before a commercial decision.
+Suppose the fleet needs both boats to run a daily route. Send each bidder the same payload, distance and target cruising speed. Both catalogue entries list a design speed of 4 kn. Keep that figure in a design column and reserve the trial column for measurements with test conditions.
+
+Ask a technician to name a frequent service task. Request an access drawing and parts list for that task on each drive. A line reading “spares included” can then be checked against part numbers and quantities.
+
+## A paragraph for the inquiry
+
+> Please quote the W420E diesel sterndrive and diesel outboard separately. Identify the overall length endpoints and the loading conditions used for draft and displacement. Attach the arrangement drawing, engine model and included installation hardware for each. For comparable trials, provide load, rpm and measured speed. Give a reply date for each open item.
+
+File the drawing revision beside the quote reference. If the drive changes, retain the earlier revision and recheck dimensions, accessories and lead time.

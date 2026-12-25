@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { mediaSize } from '~/utils/mediaSize'
 import type { Category } from '#shared/types/catalog'
 
 defineProps<{ category: Category }>()
@@ -10,7 +11,13 @@ const localePath = useLocalePath()
 <template>
   <NuxtLink class="ia-category-card" :to="localePath('/categories/' + category.slug)">
     <span class="ia-category-number">{{ category.number }}</span>
-    <img :src="category.image" :alt="tr(category.name)" loading="lazy" decoding="async" />
+    <img
+      v-bind="mediaSize(category.image)"
+      :src="category.image"
+      :alt="tr(category.name)"
+      loading="lazy"
+      decoding="async"
+    />
     <h3>{{ tr(category.name) }}</h3>
     <p>{{ tr(category.description) }}</p>
     <span class="ia-card-link">{{ t('viewDetails') }}</span>

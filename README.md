@@ -1,6 +1,6 @@
 # KAUP YACHT 御海行
 
-面向摩托艇、游艇、钓鱼艇、游钓艇及配件、涂料与售后服务采购的跨境 B2B 前端原型。项目已迁移到与 `kaup-bearings` 对齐的 Nuxt 4 工程栈，同时保留原有游艇业务能力、画册事实边界与海事视觉方向。
+面向海外采购方的中英文船艇独立站。本地版本围绕选型、比较、技术阅读和免登录询价组织内容，保留商品品牌与型号，隐藏供应商目录和公司档案。
 
 ## 技术栈
 
@@ -38,53 +38,49 @@ pnpm preview
 
 需要自动格式化时执行 `pnpm format`。
 
-## 演示账号
+## 买家预览与维护
 
-| 角色   | 邮箱                      | 密码       |
-| ------ | ------------------------- | ---------- |
-| 买家   | `buyer@kaupyacht.demo`    | `Demo123!` |
-| 供应商 | `supplier@kaupyacht.demo` | `Demo123!` |
+运行 `pnpm build` 后，可用下列方式在本机测试。收件目录应为站点目录外的私有目录。
 
-演示账号只解锁浏览器本地演示状态，不是生产认证。
+```bash
+HOST=127.0.0.1 PORT=4174 \
+NUXT_PUBLIC_SITE_URL=http://127.0.0.1:4174 \
+NUXT_PUBLIC_PREVIEW_ONLY=true NUXT_PUBLIC_INQUIRY_MODE=local \
+KAUP_LOCAL_INBOX="$HOME/.kaup-yacht-preview/inbox" \
+node .output/server/index.mjs
+```
 
-## 演示流程
-
-1. 以买家账号登录，打开任意产品详情页并提交 RFQ。
-2. 打开「我的询盘」查看刚提交的记录、状态筛选和详情。
-3. 退出后以供应商账号登录，在「询盘收件箱」打开询盘（自动标记为已读）并保存回复。
-4. 重新以买家账号登录，在「我的询盘」查看供应商回复与已回复状态。
-5. 以供应商账号进入「企业资料」编辑并保存资料，可点击「模拟审核通过」体验状态变化。
-6. 进入「发布供应」选择类目、填写双语字段、保存草稿或提交商品；草稿和已发布商品可在「我的商品」继续编辑。
+- 选船清单按浏览器标签页保存型号、数量和长度单位。最多选 6 款，从指南加入多款时保留原有数量，位置不足时不做部分添加。
+- 询盘联系人与编辑中的文字只保存在当前应用会话。刷新会清空未提交的草稿。提交到本机后，`/api/inquiries` 校验型号和数量，写入独立文件并返回编号。没有配置本地收件目录时，提交应提示不可用。此流程不会发邮件，附件只记录元数据。
+- 可从型号、清单、筛选、文章、计算工具、新闻或展会进入询价。按类别切换时保留自填内容，网址不携带公司、邮箱或计算输入。旧链接中的供应商筛选参数会被移除。
+- 验收时从中英文首页分别进入型号页、分类、文章和展会，复查 320 / 390 / 768 / 1180 px 的布局、键盘操作、图片切换、语言切换、日历下载、询盘回执和无效型号。
 
 ## 页面与路由
 
-英文路由位于根路径，中文路由位于 `/zh/` 前缀下。
+英文使用根路径，中文使用 `/zh` 前缀。下表描述具备公开收录条件时的候选范围。实际预览始终禁止收录。
 
-| 路由                                                             | 说明                                                                    | 索引策略          |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------- |
-| `/`、`/zh`                                                       | 首页：搜索、类目、精选产品、应用场景、供应商、知识、演示资讯/展会与 RFQ | `index, follow`   |
-| `/categories/[category]`                                         | 4 个类目落地页（`boats`、`equipment`、`coatings`、`services`）          | `index, follow`   |
-| `/products`                                                      | 产品目录：URL 同步筛选、排序、分页                                      | `noindex, follow` |
-| `/products/[slug]`                                               | 产品详情：画廊、参数、合规、认证弹层、相关指南、相关产品与询盘入口      | `noindex, follow` |
-| `/knowledge`、`/knowledge/[slug]`                                | 7 个双语知识/技术主题（Nuxt Content）                                   | `index, follow`   |
-| `/news`、`/news/[slug]`                                          | 4 条演示资讯                                                            | `noindex, follow` |
-| `/exhibitions`、`/exhibitions/[slug]`                            | 4 个演示展会                                                            | `noindex, follow` |
-| `/auth/buyer`、`/auth/supplier`                                  | 买家/供应商登录与注册                                                   | `noindex, follow` |
-| `/company`、`/publish`、`/supplier`、`/rfq`、`/my-rfq`、`/inbox` | 私有演示工作流                                                          | `noindex, follow` |
+| 路由                             | 买家用途                           | 候选收录范围               |
+| -------------------------------- | ---------------------------------- | -------------------------- |
+| `/`、`/about`                    | 选船入口、采购服务与资料说明       | 首页与关于页               |
+| `/categories/[category]`         | 船艇、配件、涂装、服务             | 4 个类目页                 |
+| `/products`                      | 双语检索、按船型与参数筛选、比较   | 无筛选的目录首页和有效分页 |
+| `/products/[slug]`               | 看图、核对参数、确认选型问题、询价 | 仅已核对型号               |
+| `/knowledge`                     | 采购指南、计算与询盘模板           | 索引和 18 篇双语指南       |
+| `/news`                          | 有来源的行业消息与采购解读         | 索引和 4 篇双语解读        |
+| `/exhibitions`                   | 展期、场馆、主办方链接、日历下载   | 索引和 4 场展会详情        |
+| `/rfq`、`/shortlist`、`/privacy` | 询盘、选船清单、隐私说明           | 不收录                     |
 
-旧静态 `*.html` 路由由 Nitro 中间件以 302 重定向到对应新路径，保留查询参数并将 `lang=zh` 映射为 `/zh` 前缀。
+`/suppliers` 及其详情页已退出公开路由。旧版账户和工作台入口返回对应语言的首页。
 
 ## 数据与内容边界
 
-- 目录包含 4 个一级类目、16 个子类、17 个类目参数字段与 55 件产品：43 艘整船，以及配件/设备、涂装/养护、售前/售后服务各 4 件。
-- 运行时图片共 274 张 WebP，位于 `public/images/`。
-- 供应商基础数据保留 9 个：`oceanwalker`、`haifa`、`poseidon`、`grandsea`、`xigang` 为画册来源品牌，`s1`–`s4` 为明确标注的演示供应商；公开网站不展示供应商目录或档案页。
-- 画册整船保持询价型：不显示价格、MOQ、交期、贸易术语或证书；`verified` 保持 `null`；未在画册中提供的参数保持空值，不以演示值补齐。
-- 知识中心内容位于 `content/knowledge/`，共 7 个中英双语主题；演示资讯与展会位于 `shared/data/editorial.ts`，均带 `demo: true` 与界面 Demo 标签。
-- 演示数据与业务逻辑位于 `shared/data/`、`shared/types/`、`shared/utils/`；Nuxt 页面与组件位于 `app/`。
-- 真实认证、支付、数据库、邮件发送、文件上传/下载与生产审核后台不在当前范围内。附件只记录文件名、类型与大小；上传只做本地预览或文件名占位。
+- 当前原始目录含 55 条记录。买家目录展示 43 条船艇记录，其中 32 条具体型号、11 条系列。12 条演示商品不参与展示、搜索和询价。配件、涂装和服务通过类别接受需求。
+- `shared/data/products.ts`、`shared/data/suppliers.ts` 保留原始资料。`inventory.ts` 在构建时投影允许公开的商品字段，`server/utils/parseQuote.ts` 在服务端由已校验的型号解析资料来源。前端不展示企业档案、价格、起订量或未经确认的认证。
+- `buyerCategories.ts` 统一标签、检索、相似船型与询价分类。更新资料后同时复核 `modelNotes.ts`、`buyingNotes.ts`、`gallery.ts`、`review.ts` 及有具体数值的文章。未经审核的新增型号不自动加入索引。
+- `public/images` 保留 274 张 WebP 原图。249 张为船艇图片。Oceanwalker 53 和 X62 首图相同，暂以其他原图展示，两张待核对文件均保留。用 `node scripts/prepare-media.mjs --check` 核对尺寸与响应式资源。
+- 指南保存在 `content/knowledge`，每个主题各一份中英文正文。`shared/data/knowledge.ts` 和 `reader.ts` 定义索引、封面、关联船型和询盘模板。资讯和展会使用 `editorial.ts` 与 `shows.ts`，分别核验原始发布日期和场馆本地日期。展会收录不代表参展。
 
-## 浏览器存储与兼容
+## 历史演示版浏览器存储与兼容（当前买家预览不使用）
 
 所有浏览器状态通过 `app/composables/useBrowserStore.ts` 访问，读写返回明确的 `StoreResult<T>` 错误（`unavailable`、`invalid`、`quota`），失败时不会显示虚假成功。
 
@@ -102,16 +98,13 @@ pnpm preview
 
 ## SEO 与索引
 
-- Canonical 基础域名为 `https://kaupyacht.com`，可通过 `NUXT_PUBLIC_SITE_URL` 覆盖。
-- 每页输出 title、description、canonical、reciprocal `hreflang`（en / zh-CN / x-default）、Open Graph、Twitter、robots 与适用 JSON-LD。
-- `/robots.txt` 与 `/sitemap.xml` 由 Nitro 服务端路由生成；sitemap 仅包含首页、4 个类目页、知识索引与 7 个知识主题（中英共 26 个 URL）。
-- 产品、供应商、演示资讯/展会与私有工作台页面均为 `noindex, follow`，且不进入 sitemap。
+- 本地预览默认 `NUXT_PUBLIC_PREVIEW_ONLY=true`，输出 noindex 和禁止抓取规则，站点地图为空。独立测试公开配置时仅用回环地址启动服务。
+- 每个候选页面输出独立 title、description、canonical、双向 hreflang、分享卡片和相应 JSON-LD。两种语言共 114 个候选 URL，其中每种语言有 17 个具体型号。其他 26 条记录仍可选船、查看和询价。
+- 指南 RSS 使用 `/feed.xml`，新闻 RSS 使用 `/news.xml`，中文路径带 `/zh`。展会下载文件使用场馆所在地日期，结束日期按 iCalendar 规范取展会结束后的第一天。
 
 ## 部署边界
 
-- `pnpm build` 生成 Nitro Node 服务端产物，可使用 `pnpm preview` 本地预览。
-- 本仓库不执行线上部署、不修改 DNS 或托管配置；生产使用 `NUXT_PUBLIC_SITE_URL` 指定正式域名。
-- 上线前需接入真实身份认证、持久化数据库、文件存储、邮件通知与内容审核流程。
+Vercel 生产构建使用 `https://kaupyachtcom.vercel.app` 作为站点地址，预览构建禁止收录。Vercel 默认仅允许复制或下载询盘草稿。真实询盘使用服务端的 `NUXT_INQUIRY_ENDPOINT` 和 `NUXT_INQUIRY_TOKEN`，同时要求 `NUXT_PUBLIC_INQUIRY_MODE=relay` 和关闭预览保护。接收端需持久化询盘并回传相同编号及确认标志。不要把令牌写入仓库或前端环境变量。请先在授权环境验证实际收件和失败重试。
 
 ## 许可
 
@@ -122,3 +115,10 @@ pnpm preview
 本项目由 Trellis 管理。所有 Trellis 任务在立项阶段必须通过 GitHub CLI（`gh`）创建追踪 Issues 与关联 Draft PR，规则见 [AGENTS.md](AGENTS.md) 与 [.trellis/spec/guides/github-project-tracking.md](.trellis/spec/guides/github-project-tracking.md)。
 
 当前技术栈对齐任务位于 `.trellis/tasks/12-19-align-tech-stack-kaup-bearings/`，跟踪 PR 为 #9。设计规范见 [design-system/kaup-yacht/MASTER.md](design-system/kaup-yacht/MASTER.md)，验证记录见 [docs/verification.md](docs/verification.md)。
+
+## 远程商品资料与图片核对
+
+1. 每次更新前先获取远程最新分支，记录提交号，核对上次验收版本以来的全部变更，包括新增目录、原始画册、表格、压缩包、图片和删除项。保留本地工作，禁止用旧目录整体覆盖远程内容。
+2. 分站建立来源清单，逐条记录原文件、页码或行号、厂家、型号、配置、商品 ID 和图片顺序。逐项核对新增、变更、重复、待确认及下架项。不同站点即使 ID 相同也不能混用。型号相近、同图或文件名相似均不足以合并商品。
+3. 原图、封面、细节图和画册对应关系逐张保留。优化图片时另存衍生文件，禁止覆盖原件。来源不明、图片缺失、资料冲突或未说明的删除先列入待核对清单，保留原记录，不自行补图、猜参数或发布未经确认的内容。示例不得作为真实商品来源。
+4. 验收时从原始资料逐项对照商品清单，再核对全部目录分页、双语详情、主图及图库顺序和图片可读性。分别统计商品数、图片引用次数及独立文件数。所有未匹配记录和未归属图片均需列明，不得仅凭总数相等认定完整。

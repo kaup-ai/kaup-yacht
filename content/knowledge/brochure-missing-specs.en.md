@@ -1,28 +1,34 @@
 ---
-title: 'Why missing brochure specifications stay empty'
-description: 'Explains how this project handles missing brochure values, conflicting specifications and facts pending confirmation, and how to verify them before procurement.'
+title: 'A missing specification can change a shortlist'
+description: 'An Oceanwalker 53 speed field, a QW620 range figure and two W420E drawings show how to follow up on missing or conflicting boat data.'
 language: en
 translationKey: brochure-missing-specs
 order: 7
 categorySlug: boats
 ---
 
-## Source fidelity comes before completeness
+A purchasing team copies several boat sheets into one comparison file. Some cells are empty, some contain a number without a test condition, and one model has two different draft values. Giving all three cells the same “pending” label makes the next round of emails harder to manage.
 
-Boat entries on this platform are transcribed from manufacturer brochures. A complete-looking table is less useful than an accurate record that marks what the source actually states and what remains unknown.
+## Give the gap a name
 
-## Missing values are not filled with demo data
+| Situation             | Example                                        | Ask for                           |
+| --------------------- | ---------------------------------------------- | --------------------------------- |
+| Figure absent         | Speed of the [Oceanwalker 53](/products/ow-53) | A trial sheet for that exact hull |
+| Condition missing     | [QW620](/products/haifa-qw620) range by engine | Load, speed and fuel state        |
+| More than one version | [W420E](/products/haifa-w420e-ob) draft        | A drawing for each drive          |
 
-If a brochure does not state fuel type, speed, hull length or another parameter, the field remains empty or null and displays as not provided. It is not replaced with a typical value for a similar boat. Examples in this catalogue include series where propulsion or speed is not stated.
+The 53 sheet lists two 440 hp engines. Entering a speed from another yacht with a similar power rating would create a false comparison. Leave the field open and ask for a measured cruise point alongside the maximum speed.
 
-## Conflicting or unusual values are flagged
+## Identify the decision that has to wait
 
-When a source contains an internal inconsistency or an unusual figure, the original value is retained and the item is flagged for manufacturer confirmation. Users should see the source fact and the open question together rather than a silently corrected number.
+A berth review might proceed with the length and beam. A route-time calculation has to wait for an agreed service speed. Mark the decision affected by each missing value. That lets the commercial team keep working on the cabin layout without silently approving a passage time.
 
-## Quote-only boats stay quote-only
+For the QW620, request separate results for each engine package. For the W420E, preserve the two drive names in the inquiry and keep drawings attached to the appropriate configuration. The [two-version comparison](/knowledge/boat-selection-parameters) identifies the fields that change together.
 
-Because the brochures do not provide quotation-ready commercial terms, boat listings do not display price, MOQ, lead time or certification claims. Commercial conditions are confirmed through an RFQ and a formal supplier response.
+## Close the loop with a revision
 
-## How to verify before purchase
+Record the supplier's document title, date, model suffix, page and the person who accepted the update. If the reply changes the engine, revisit any linked estimates of service intervals, spares or performance. Keep the earlier value in the change record.
 
-Use the RFQ to list every missing or uncertain field, ask for the controlled specification sheet and request written confirmation of the exact configuration. Keep the manufacturer response with the contract documents so the agreed baseline is traceable.
+## Message to request a missing field
+
+> Please send the current specification sheet and dated drawings for the proposed configuration. State the units, load and test method for performance figures. List the fields that remain unverified and how you plan to confirm them.

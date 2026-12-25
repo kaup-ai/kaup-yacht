@@ -130,6 +130,11 @@ export interface Product {
   status: ProductStatus
 }
 
+export type Boat = Pick<
+  Product,
+  'id' | 'slug' | 'category_id' | 'subcategory_id' | 'i18n' | 'parameters' | 'media' | 'updated_at'
+> & { series: boolean }
+
 export interface NumericRange {
   min?: number | string
   max?: number | string
@@ -305,14 +310,36 @@ export interface KnowledgeTopic {
   categorySlug: CategoryId
 }
 
-export interface EditorialEntry {
+interface Publication {
   slug: string
   title: LocalizedText
   summary: LocalizedText
   date: string
-  location?: LocalizedText
   image: string
-  demo: true
+  source: string
+  sourceName: string
+  guide: string
+  questions: LocalizedText[]
+  request: LocalizedText
+  category: CategoryId
+}
+export interface Briefing extends Publication {
+  topic: LocalizedText
+  report: LocalizedText
+  heading: LocalizedText
+  analysis: LocalizedText
+  show?: string
+}
+export interface Show extends Publication {
+  end: string
+  location: LocalizedText
+  city: LocalizedText
+  country: string
+  timeZone: string
+  focus: LocalizedText
+  plan: LocalizedText
+  address: string
+  region: 'europe' | 'asia' | 'americas'
 }
 
 export interface ApplicationScenario {

@@ -1,16 +1,10 @@
-import { DEFAULT_SITE_URL } from '#shared/utils/seo'
-
+import { publicRoot, allowIndexing } from '#shared/utils/seo'
 export default defineEventHandler((event) => {
-  const config = useRuntimeConfig(event)
-  const siteUrl = String(config.public.siteUrl || DEFAULT_SITE_URL).replace(/\/$/, '')
-  setHeader(event, 'content-type', 'text/plain; charset=utf-8')
-  return [
-    '# KAUP YACHT',
-    'User-agent: *',
-    'Allow: /',
-    'Disallow: /api/',
-    '',
-    'Sitemap: ' + siteUrl + '/sitemap.xml',
-    '',
-  ].join('\n')
+  const site = useRuntimeConfig(event).public
+  setHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
+  return allowIndexing(site)
+    ? 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' +
+        publicRoot(site.siteUrl) +
+        '/sitemap.xml\n'
+    : 'User-agent: *\nDisallow: /\n'
 })

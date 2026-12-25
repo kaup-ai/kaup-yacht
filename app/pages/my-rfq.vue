@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { categories } from '#shared/data/taxonomy'
-import { products } from '#shared/data/products'
+import { fleet as products } from '#shared/data/inventory'
 import type { Inquiry } from '#shared/types/catalog'
 import { repliedInquiryCount, selectBuyerRfqs } from '#shared/utils/inquiries'
 import { productPrimaryImage } from '#shared/utils/catalog'

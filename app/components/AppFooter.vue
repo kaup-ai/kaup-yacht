@@ -4,6 +4,7 @@ import { categories } from '#shared/data/taxonomy'
 const { t } = useI18n()
 const { tr } = useLocalized()
 const localePath = useLocalePath()
+const inquiryLink = useInquiryLink()
 </script>
 
 <template>
@@ -17,7 +18,7 @@ const localePath = useLocalePath()
         <p class="footer-notice">{{ t('footerNotice') }}</p>
       </div>
       <div>
-        <h4>{{ t('footerCategories') }}</h4>
+        <h2>{{ t('footerCategories') }}</h2>
         <NuxtLink
           v-for="category in categories"
           :key="category.id"
@@ -27,25 +28,26 @@ const localePath = useLocalePath()
         </NuxtLink>
       </div>
       <div>
-        <h4>{{ t('footerResources') }}</h4>
+        <h2>{{ t('footerResources') }}</h2>
         <NuxtLink :to="localePath('/products')">{{ t('siteNavProducts') }}</NuxtLink>
         <NuxtLink :to="localePath('/knowledge')">{{ t('siteNavKnowledge') }}</NuxtLink>
-        <NuxtLink :to="localePath('/news')">{{ t('siteNavNews') }}</NuxtLink>
-        <NuxtLink :to="localePath('/exhibitions')">{{ t('siteNavExhibitions') }}</NuxtLink>
-        <NuxtLink :to="localePath('/rfq')">{{ t('siteNavRfq') }}</NuxtLink>
+        <NuxtLink :to="localePath('/news')">{{ t('navNews') }}</NuxtLink>
+        <NuxtLink :to="localePath('/exhibitions')">{{ t('navShows') }}</NuxtLink>
+        <NuxtLink :to="inquiryLink">{{ t('siteNavRfq') }}</NuxtLink>
       </div>
       <div>
-        <h4>{{ t('footerSupport') }}</h4>
-        <NuxtLink :to="localePath('/publish')">{{ t('siteNavPublish') }}</NuxtLink>
-        <NuxtLink :to="localePath('/supplier')">{{ t('siteNavSupplierProducts') }}</NuxtLink>
-        <NuxtLink :to="localePath('/inbox')">{{ t('siteNavInbox') }}</NuxtLink>
-        <NuxtLink :to="localePath('/company')">{{ t('siteNavCompany') }}</NuxtLink>
-        <NuxtLink :to="localePath('/my-rfq')">{{ t('siteNavMyRfq') }}</NuxtLink>
+        <h2>{{ t('footerSupport') }}</h2>
+        <NuxtLink :to="localePath('/knowledge/rfq-export-delivery-checklist')">{{
+          t('checklist')
+        }}</NuxtLink>
+        <NuxtLink :to="localePath('/shortlist')">{{ t('shortlist') }}</NuxtLink>
+        <NuxtLink :to="localePath('/about')">{{ t('aboutNav') }}</NuxtLink>
+        <NuxtLink :to="localePath('/privacy')">{{ t('privacyNav') }}</NuxtLink>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>{{ t('footerCopyright') }}</span>
-      <span>kaupyacht.com</span>
+
       <LocaleSwitcher />
     </div>
   </footer>

@@ -25,10 +25,10 @@ function parseFrontmatter(raw: string) {
   return { data, body: match[2] }
 }
 
-test('knowledge centre contains seven paired English and Chinese topics', () => {
-  assert.equal(knowledgeTopics.length, 7)
+test('every buyer guide has paired English and Chinese articles', () => {
+  assert.equal(knowledgeTopics.length, 18)
   const markdownFiles = readdirSync('content/knowledge').filter((file) => file.endsWith('.md'))
-  assert.equal(markdownFiles.length, 14)
+  assert.equal(markdownFiles.length, knowledgeTopics.length * 2)
   for (const topic of knowledgeTopics) {
     for (const language of ['en', 'zh'] as const) {
       const path = 'content/knowledge/' + topic.slug + '.' + language + '.md'
@@ -46,11 +46,12 @@ test('knowledge centre contains seven paired English and Chinese topics', () => 
   }
 })
 
-test('demo editorial entries remain explicitly flagged and paired by language', () => {
+test('buyer publications carry original sources and paired summaries', () => {
   assert.equal(news.length, 4)
   assert.equal(exhibitions.length, 4)
   for (const entry of [...news, ...exhibitions]) {
-    assert.equal(entry.demo, true, entry.slug)
+    assert.match(entry.source, /^https:\/\//, entry.slug)
+    assert.ok(!entry.slug.includes('demo'), entry.slug)
     assert.ok(entry.title.en.trim() && entry.title.zh.trim(), entry.slug)
     assert.ok(entry.summary.en.trim() && entry.summary.zh.trim(), entry.slug)
   }

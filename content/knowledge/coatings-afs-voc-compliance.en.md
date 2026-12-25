@@ -1,28 +1,34 @@
 ---
-title: 'Marine coating compliance: AFS, VOC, MSDS and transport limits'
-description: 'Review AFS, VOC, MSDS, UN number, hazard class and transport restrictions, and why missing fields must not be treated as compliant.'
+title: 'Marine coatings and shipping documents'
+description: 'Match component codes, packaging, safety data sheets, AFS declarations and VOC information to the exact offer.'
 language: en
 translationKey: coatings-afs-voc-compliance
 order: 5
 categorySlug: coatings
 ---
 
-## Treat coating data as a document set
+## Match the paperwork to the shipment
 
-A coating listing is not complete when it only shows a product name and price. Buyers need to check the product system, intended substrate, operating waters and destination requirements together with the supporting documents.
+A quotation says “one kit of two-part coating” and includes a family brochure. Ask for the name, code, pack volume and count for the base, hardener and any separately supplied thinner. Match each line to its own documentation.
 
-## The six fields used on this platform
+## Separate three evidence requests
 
-This prototype highlights six compliance fields for coatings: AFS status, VOC class, MSDS availability, UN number, hazard class and transport restrictions. These fields help structure a first review; they do not replace the actual safety data sheet or the requirements of the destination market and carrier.
+| Question                       | Evidence                                   | Common mismatch                          |
+| ------------------------------ | ------------------------------------------ | ---------------------------------------- |
+| What is being supplied?        | Technical data and intended use            | Formula, component or colour             |
+| What does the project require? | Antifouling declarations and VOC data      | Product scope, units and test conditions |
+| What can be shipped?           | Current safety sheets and carrier response | Packaging, route and revision            |
 
-## Why missing documents block submission
+For antifouling systems, consult the [IMO overview](https://www.imo.org/en/ourwork/environment/pages/anti-fouling.aspx) and ask the project compliance lead to determine applicability. Retain units and measurement conditions with each VOC figure.
 
-A coating cannot be assumed compliant because another product in the same family has documents. Each listing must provide complete fields before it can be submitted. Demo sample p12 intentionally omits several fields to demonstrate how warnings and submission blocking work.
+## Read the sheet against the order
 
-## Check the MSDS and transport details
+Request a matching SDS, also called an MSDS in older files. Check the revision date, identifier and transport information. Forward any stated UN number, hazard class and packaging information to the carrier for review. Keep the basis for an explicit “not applicable” and follow up on blanks.
 
-Request the current safety data sheet for the exact product code and confirm packaging, hazard classification and transport conditions with the supplier and logistics provider. The file linked on this prototype is a sample placeholder, not a usable safety document.
+## A request for logistics
 
-## Questions for the supplier
+> Please list the product codes, pack sizes and current technical and safety data sheets for every component, including any separate thinner. What route, shipment quantities and transport details are needed to confirm acceptance and the required documents?
 
-Ask for the product technical data sheet, current MSDS, VOC and AFS statements, intended use and application limits, shelf life, storage conditions and available transport documentation for the destination. Record any confirmed restrictions in the RFQ before ordering.
+## When a kit changes after approval
+
+Suppose the supplier replaces the hardener while keeping the outer kit name. Keep the original order and mark the new component code on a separate revision. Ask the technical lead which system checks need repeating, then send the matching updated file to logistics for written carrier review. Track the new response by component and route. This prevents a previous acceptance for the base product from being reused for a changed shipment.

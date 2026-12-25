@@ -6,7 +6,7 @@ import type {
   ProductSort,
 } from '../types/catalog.ts'
 
-// Controls the RFQ supplier name only. Product cards and detail pages omit supplier attribution.
+// This rule applies to product displays only. Supplier profiles and inquiry routing stay intact.
 const hiddenProductSuppliers = new Set(['poseidon', 'haifa'])
 
 export function showProductSupplier(product: Pick<Product, 'supplier'>): boolean {

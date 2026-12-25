@@ -1,28 +1,36 @@
 ---
-title: 'Checking marine equipment compatibility'
-description: 'Verify compatible boat type, brand, model, interfaces, dimensions and installation conditions to reduce mis-purchases and rework.'
+title: 'Replacing a marine display without hidden extras'
+description: 'Compare a mounting drawing, an interface list and a packing list before ordering a replacement display.'
 language: en
 translationKey: equipment-compatibility
 order: 4
 categorySlug: equipment
 ---
 
-## Compatibility is more than a category match
+## Start at the existing helm
 
-An item listed under navigation, propulsion or deck equipment is not automatically compatible with every boat. Start with the boat type, existing system architecture and the function the equipment must perform.
+A worn label leaves a buyer with a photograph and the words “seven-inch display”. Two vendors offer a screen of that size. Ask the onboard technician to record the model, aperture, space behind the panel and connector labels before selecting either quote.
 
-## Confirm the installation envelope
+## Request a revision-controlled drawing
 
-Check physical dimensions, mounting pattern, clearance, power supply, network protocol and environmental rating. Ask for cutout drawings or installation manuals when replacing an existing unit. Small differences in panel size or connector layout can create significant rework.
+Ask for bezel dimensions, cutout, fixing centres and rear clearance in the same units. If the old opening is larger, request an adapter plate drawing and price. Where a bulkhead limits depth, have the installer check the space needed with connectors fitted.
 
-## Verify model and interface details
+## List the functions to retain
 
-Record the exact manufacturer, model, firmware or protocol version where relevant. For electronics, confirm whether the unit can share data with existing displays and sensors. For mechanical items, confirm shaft, mounting or load ratings rather than relying on a similar product photo.
+| Existing function     | Evidence to request                 | Acceptance check             |
+| --------------------- | ----------------------------------- | ---------------------------- |
+| Read existing sensors | Model, interface and supported data | Display each agreed reading  |
+| Reuse the mount       | Hole pattern and adapter reference  | Match the existing drawing   |
+| Keep local charts     | Region, version and licence terms   | Confirm account and coverage |
 
-## Understand what is demo data
+Match model and software versions even when the plugs look alike. Ask which cable, gateway or licence each function requires. Record untested combinations explicitly.
 
-On this platform, demo equipment listings include illustrative prices, MOQ, lead times and certificate numbers. They are useful for testing the RFQ flow but must not be treated as confirmed stock or certification.
+## Obtain the packing list and exceptions
 
-## Build a clear RFQ
+Separate display, mount, cables, adapters, labour and licences. Give buyer-supplied parts their own column so each side knows who is sourcing the missing adapter.
 
-Include the boat model, existing equipment, required interface, installation constraints, quantity and destination. Attach drawings or photos when available in a real procurement process, and ask the supplier to confirm the exact compatible part number before ordering.
+> Which measurements, photos and part numbers do you need to check compatibility? Identify the parts we could reuse and list the new components by part number, quantity and availability. Please flag any interface that still needs testing.
+
+## Close the order with a testable result
+
+Imagine the old display shares depth and position with two other instruments. The proposed unit fits the opening, but the interface list omits depth. Add one acceptance line requiring the replacement to show the existing depth reading and another confirming the remaining instruments still receive it. Ask the installer to record the software versions and the result beside each test. Keep the old cable list until every retained function has an owner and a test.

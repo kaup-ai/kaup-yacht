@@ -278,14 +278,14 @@ test('supplier directory keeps brochure brands factual and demo suppliers labell
 })
 
 test('knowledge topics, editorial entries and applications have expected counts and metadata', () => {
-  assert.equal(knowledgeTopics.length, 7)
+  assert.equal(knowledgeTopics.length, 18)
   assert.deepEqual(
     knowledgeTopics.map((topic) => topic.order),
-    [1, 2, 3, 4, 5, 6, 7],
+    Array.from({ length: knowledgeTopics.length }, (_, n) => n + 1),
   )
   const categoryIds = new Set(categories.map((category) => category.id))
   const topicSlugs = new Set(knowledgeTopics.map((topic) => topic.slug))
-  assert.equal(topicSlugs.size, 7)
+  assert.equal(topicSlugs.size, knowledgeTopics.length)
   for (const topic of knowledgeTopics) {
     assertLocalized(topic.title, topic.slug + '.title')
     assertLocalized(topic.description, topic.slug + '.description')
@@ -299,7 +299,8 @@ test('knowledge topics, editorial entries and applications have expected counts 
   assert.equal(news.length, 4)
   assert.equal(exhibitions.length, 4)
   for (const entry of [...news, ...exhibitions]) {
-    assert.equal(entry.demo, true, entry.slug)
+    assert.ok(entry.sourceName && entry.source.startsWith('https://'), entry.slug)
+    assertLocalized(entry.request, entry.slug)
     assertLocalized(entry.title, entry.slug + '.title')
     assertLocalized(entry.summary, entry.slug + '.summary')
     assert.ok(entry.image.startsWith('/images/'), entry.slug)

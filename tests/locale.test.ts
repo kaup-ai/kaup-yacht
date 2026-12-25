@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { comparisonRows } from '../shared/utils/comparison.ts'
+import { fleet } from '../shared/utils/fleet.ts'
 
 function flatten(value: unknown, prefix = ''): string[] {
   if (!value || typeof value !== 'object') return [prefix]
@@ -41,5 +43,20 @@ test('locale files retain brand keys and new information architecture labels', (
   ]) {
     assert.ok(key in en, key)
     assert.ok(key in zh, key)
+  }
+})
+
+test('every displayed comparison row has a buyer-facing heading in both languages', () => {
+  for (const [language, labels] of [
+    ['en', en],
+    ['zh', zh],
+  ] as const) {
+    for (const unit of ['m', 'ft'] as const) {
+      const rows = comparisonRows(fleet, language, unit)
+      assert.ok(rows.some(({ key }) => key === 'compareDraft'))
+      for (const { key } of rows) {
+        assert.ok(labels[key] && labels[key] !== key, language + ': ' + key)
+      }
+    }
   }
 })
